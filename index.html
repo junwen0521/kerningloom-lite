@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Pixel Font Generator — KerningLoom Lite | Bitmap Font Atlas Maker Online</title>
+<meta name="description" content="Free pixel font generator and bitmap font atlas maker that runs in your browser. Style 6 original hand-made pixel font families with 6 free presets (one per family, all 4 categories) at 1x, preview multi-line game text in a live sandbox, inspect glyph bounding boxes in the Atlas Inspector, and export a free Atlas PNG and JSON Metrics at 1x. KerningLoom Pro adds 24 presets, 2x/3x/4x scales, AngelCode BMFont .fnt/.xml, a complete font pack ZIP and a Unity 2022.3 LTS+ CustomFont tool.">
+<meta name="keywords" content="free pixel font generator, bitmap font generator, bitmap font atlas, pixel font maker, bmfont generator, angelcode bmfont, font atlas generator, unity custom font, retro game font, pixel art font">
+<meta name="author" content="Zhang Jun Wen">
+<meta name="copyright" content="Copyright (c) 2026 Zhang Jun Wen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://junwen0521.github.io/kerningloom-lite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KerningLoom Lite">
+<meta property="og:title" content="KerningLoom Lite — Free Pixel &amp; Bitmap Font Atlas Generator Online">
+<meta property="og:description" content="Free browser pixel font generator: 6 free presets across 6 original families, live game-text sandbox, atlas inspector with glyph bounds, free Atlas PNG and JSON Metrics at 1x. Pro adds 24 presets, 4x scales, BMFont .fnt/.xml ZIP and a Unity CustomFont tool.">
+<meta property="og:image" content="https://junwen0521.github.io/kerningloom-lite/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KerningLoom — procedural pixel and bitmap font atlas generator">
+<meta property="og:url" content="https://junwen0521.github.io/kerningloom-lite/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KerningLoom Lite — Free Pixel &amp; Bitmap Font Atlas Generator Online">
+<meta name="twitter:description" content="Free pixel font generator online: stylized bitmap font atlases from 6 original families. Live game-text sandbox, atlas inspector, free Atlas PNG and JSON Metrics export at 1x.">
+<meta name="twitter:image" content="https://junwen0521.github.io/kerningloom-lite/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231d1a29%22/><path d=%22M7 25V7h5v7l6-7h6l-7 8 8 10h-6l-5-7-2 2v5z%22 fill=%22%23f2b632%22/></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KerningLoom Lite",
+  "alternateName": "KerningLoom Lite (Free Browser Edition)",
+  "url": "https://junwen0521.github.io/kerningloom-lite/",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript and HTML5 canvas",
+  "description": "Free pixel and bitmap font atlas generator online with 6 free presets (one from each of 6 original glyph families) at 1x, a live multi-line game-text sandbox, an atlas inspector with glyph bounding boxes, and free Atlas PNG and JSON Metrics export at 1x.",
+  "image": "https://junwen0521.github.io/kerningloom-lite/og-image.png",
+  "featureList": ["Procedural pixel font styling", "Bitmap font atlas generation", "Live game-text sandbox", "Atlas inspector with glyph bounding boxes", "Atlas PNG export", "JSON glyph metrics export"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Zhang Jun Wen" }
+}
+</script>
+<link rel="stylesheet" href="lite.css">
+<!-- KerningLoom Lite — offline, fully self-contained. Copyright (c) 2026 Zhang Jun Wen -->
+<style>
+  :root { --bg:#14121c; --panel:#1d1a29; --panel2:#262236; --line:#37314a; --text:#ece8f5; --muted:#a49dbb; --accent:#f2b632; --accent2:#ff5fa2; --cyan:#36e0ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; align-items: center; gap: 14px; padding: 10px 18px; background: linear-gradient(90deg, #221a33, #1a1726); border-bottom: 1px solid var(--line); }
+  .logo { width: 34px; height: 34px; image-rendering: pixelated; }
+  header h1 { font-size: 19px; margin: 0; letter-spacing: .5px; }
+  header h1 span { color: var(--accent); }
+  header .sub { color: var(--muted); font-size: 12px; }
+  header .spacer { flex: 1; }
+  .badge { border: 1px solid var(--line); border-radius: 12px; padding: 2px 10px; color: var(--muted); font-size: 11px; }
+  main { display: grid; grid-template-columns: 250px minmax(0, 1fr) 290px; gap: 12px; padding: 12px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .panel h2 { margin: 2px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+  .cat { margin: 8px 0 4px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+  .preset { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: var(--panel2); color: var(--text); border: 1px solid transparent; border-radius: 6px; padding: 5px 7px; margin: 3px 0; cursor: pointer; font: inherit; }
+  .preset:hover { border-color: #5a5078; }
+  .preset.active { border-color: var(--accent); background: #332b1c; }
+  .preset canvas { width: 44px; height: 26px; image-rendering: pixelated; background: #0e0c14; border-radius: 4px; flex: none; }
+  .preset small { display: block; color: var(--muted); font-size: 10px; }
+  .stage { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .toolbar label { color: var(--muted); font-size: 12px; }
+  textarea, input[type=text], select, input[type=number] { background: #100e18; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; font: inherit; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  button.btn { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; }
+  button.btn:hover { border-color: var(--accent); }
+  button.btn.primary { background: linear-gradient(180deg, #f7c44a, #d9951a); color: #241600; border-color: #f7c44a; font-weight: 600; }
+  button.btn.on { border-color: var(--cyan); color: var(--cyan); }
+  .preview-wrap { position: relative; border-radius: 8px; overflow: auto; border: 1px solid var(--line); min-height: 260px; max-height: 520px; }
+  .preview-wrap canvas { display: block; image-rendering: pixelated; }
+  .bg-dark { background: #171522; }
+  .bg-parchment { background: #e9d8b0; }
+  .bg-checker { background: repeating-conic-gradient(#3a3650 0% 25%, #2a2738 0% 50%) 0 0 / 24px 24px; }
+  .bg-crt { background: #050805; }
+  .atlas-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: repeating-conic-gradient(#2c2938 0% 25%, #23202e 0% 50%) 0 0 / 16px 16px; max-height: 560px; }
+  .atlas-wrap canvas { display: block; image-rendering: pixelated; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+  .row label { color: var(--muted); flex: 1; }
+  .row input[type=color] { width: 40px; height: 26px; border: 1px solid var(--line); background: none; padding: 0; border-radius: 4px; }
+  .row input[type=range] { width: 110px; }
+  .row output { width: 30px; text-align: right; font-variant-numeric: tabular-nums; }
+  .row select { max-width: 150px; }
+  .stats { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); white-space: pre-wrap; margin-top: 6px; }
+  .exports { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .exports .primary { grid-column: 1 / span 2; }
+  .status { color: #8fe39a; font-size: 12px; min-height: 16px; margin-top: 6px; }
+  .glyphs { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  footer { padding: 8px 18px 16px; color: var(--muted); font-size: 11px; }
+  input[type=file] { display: none; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="lite">
+<div class="promo-banner" id="promoBanner">
+  <span class="promo-text"><strong>KerningLoom Lite</strong> · Free Browser Edition — 6 free presets (one per original family) at 1x, live game-text sandbox, atlas inspector with glyph bounds &amp; free Atlas PNG + JSON Metrics export.</span>
+  <a class="promo-cta" id="bannerCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get KerningLoom Pro ($5.99) — 24 Presets, 4x Scales, BMFont .fnt/.xml ZIP &amp; Unity CustomFont Tool</a>
+</div>
+<header>
+  <canvas class="logo" id="logo" width="16" height="16"></canvas>
+  <div><h1>Kerning<span>Loom</span> <span class="lite-tag">Lite</span></h1><div class="sub">Free Pixel &amp; Bitmap Font Atlas Generator &middot; Free Browser Edition &middot; offline</div></div>
+  <div class="spacer"></div>
+  <span class="badge">Offline &middot; 6 original families &middot; 24 presets</span>
+  <span class="badge">BMFont .fnt / XML &middot; JSON &middot; ZIP</span>
+</header>
+<main>
+  <aside class="panel" id="presetPanel">
+    <h2>Presets (24)</h2>
+    <div id="presetList"></div>
+  </aside>
+  <section class="stage">
+    <div class="panel">
+      <h2>Live Game-Text Sandbox</h2>
+      <textarea id="previewText" spellcheck="false">CRITICAL HIT! 9,999 DMG
+LEVEL UP! +250 XP
+HP 120/120   PRESS START</textarea>
+      <div class="toolbar" style="margin-top:8px">
+        <label>Background</label>
+        <select id="bgSel">
+          <option value="bg-dark">Dark Game UI</option>
+          <option value="bg-parchment">Light Parchment</option>
+          <option value="bg-checker">Checkerboard</option>
+          <option value="bg-crt">Retro CRT</option>
+        </select>
+        <label>Zoom</label>
+        <select id="zoomSel"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>6</option></select>
+        <button class="btn" id="btnSample1">Combat</button>
+        <button class="btn" id="btnSample2">Menu</button>
+        <button class="btn" id="btnSample3">Symbols</button>
+      </div>
+      <div class="preview-wrap bg-dark" id="previewWrap" style="margin-top:8px"><canvas id="preview"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <h2 style="margin:0; flex:1">Atlas Inspector</h2>
+        <button class="btn on" id="btnBoxes">Glyph Bounds</button>
+        <label>Zoom</label>
+        <select id="atlasZoom"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+      </div>
+      <div class="atlas-wrap" style="margin-top:8px"><canvas id="atlas"></canvas></div>
+      <div class="stats" id="stats"></div>
+      <div class="glyphs">Bonus HUD symbols included in every atlas: U+2665 heart, U+2605 star, U+25C6 diamond, U+25CF coin, U+2191 up arrow, U+2192 right arrow, U+2020 sword, U+25A0 block.</div>
+    </div>
+  </section>
+  <aside class="panel">
+    <h2>Style Controls</h2>
+    <div class="row"><label>Font name</label><input type="text" id="fontName" maxlength="64" style="width:150px"></div>
+    <div class="row"><label>Family</label><select id="familySel"></select></div>
+    <div class="row"><label>Scale</label><select id="scaleSel"><option value="1">1x</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option></select></div>
+    <div class="row"><label>Gradient top</label><input type="color" id="colTop"></div>
+    <div class="row"><label>Gradient mid</label><input type="color" id="colMid"></div>
+    <div class="row"><label>Gradient bottom</label><input type="color" id="colBottom"></div>
+    <div class="row"><label>Outline thickness</label><input type="range" id="outline" min="0" max="3" step="1"><output id="outlineOut"></output></div>
+    <div class="row"><label>Outline mode</label><select id="outlineMode"><option value="8">8-way full</option><option value="4">4-way crisp</option></select></div>
+    <div class="row"><label>Outline color</label><input type="color" id="outlineColor"></div>
+    <div class="row"><label>Shadow offset X</label><input type="range" id="shadowX" min="-4" max="4" step="1"><output id="shadowXOut"></output></div>
+    <div class="row"><label>Shadow offset Y</label><input type="range" id="shadowY" min="-4" max="4" step="1"><output id="shadowYOut"></output></div>
+    <div class="row"><label>Shadow color</label><input type="color" id="shadowColor"></div>
+    <div class="row"><label>Shadow alpha</label><input type="range" id="shadowAlpha" min="0" max="255" step="1"><output id="shadowAlphaOut"></output></div>
+    <div class="row"><label>Top bevel highlight</label><input type="checkbox" id="bevel"><input type="color" id="bevelColor"></div>
+    <div class="row"><label>Bevel strength</label><input type="range" id="bevelStrength" min="0" max="100" step="1"><output id="bevelStrengthOut"></output></div>
+    <div class="row"><label>Overlay</label><select id="overlay"><option value="none">None</option><option value="scanlines">Scanlines</option><option value="dither">Dither</option></select></div>
+    <div class="row"><label>Overlay strength</label><input type="range" id="overlayStrength" min="0" max="100" step="1"><output id="overlayStrengthOut"></output></div>
+    <div class="row"><label>Letter spacing</label><input type="range" id="letterSpacing" min="-2" max="8" step="1"><output id="letterSpacingOut"></output></div>
+    <div class="row"><label>Padding</label><input type="range" id="padding" min="0" max="4" step="1"><output id="paddingOut"></output></div>
+    <div class="row"><label>Atlas size</label><select id="atlasSize"><option value="0">Auto (POT)</option><option>128</option><option>256</option><option>512</option><option>1024</option></select></div>
+    <div class="row"><label>Proportional widths</label><input type="checkbox" id="proportional"></div>
+    <h2 style="margin-top:12px">Export</h2>
+    <div class="exports">
+      <button class="btn primary" id="btnZip">Export Complete Font Pack (.zip)</button>
+      <button class="btn" id="btnPng">Atlas PNG</button>
+      <button class="btn" id="btnFnt">BMFont .fnt</button>
+      <button class="btn" id="btnXml">BMFont XML</button>
+      <button class="btn" id="btnJson">JSON Metrics</button>
+      <button class="btn" id="btnRecipe">Save .fontloom.json</button>
+      <button class="btn" id="btnLoad">Load .fontloom.json</button>
+      <button class="btn unity-btn" id="btnUnityFont">Unity 2022.3 LTS+ CustomFont (.fontsettings)</button>
+    </div>
+    <input type="file" id="fileRecipe" accept=".json,application/json">
+    <div class="status" id="status"></div>
+  </aside>
+</main>
+<footer id="siteFooter">
+  <span>KerningLoom Lite &middot; All glyph bitmaps are original; fonts you generate are yours (commercial use OK)</span>
+  <nav class="more-tools" aria-label="More free indie dev tools">
+    <span class="more-title">More free tools:</span>
+    <a href="https://junwen0521.github.io/retrocrunch-lite/" target="_blank" rel="noopener">RetroCrunch Lite</a>
+    <a href="https://junwen0521.github.io/burstfx-studio-lite/" target="_blank" rel="noopener">BurstFX Studio Lite</a>
+    <a href="https://junwen0521.github.io/chipforge-studio-lite/" target="_blank" rel="noopener">ChipForge Studio Lite</a>
+    <a href="https://junwen0521.github.io/realmgrid-2d-lite/" target="_blank" rel="noopener">RealmGrid 2D Lite</a>
+    <a href="https://junwen0521.github.io/loompbr-lite/" target="_blank" rel="noopener">LoomPBR Lite</a>
+    <a href="https://junwen0521.github.io/sliceloom-ui-lite/" target="_blank" rel="noopener">SliceLoom UI Lite</a>
+    <a href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Wuyoung Gumroad Store</a>
+  </nav>
+  <span class="foot-copy">Copyright (c) 2026 Zhang Jun Wen</span>
+</footer>
+<script>
+/* KerningLoom engine v1.0.0 - deterministic pixel & bitmap font atlas generator.
+   Copyright (c) 2026 Zhang Jun Wen. 100% original hand-encoded glyph bitmaps; no third-party fonts. */
+(function (root) {
+  'use strict';
+  var FAMILIES = [{"id":"classic","name":"Classic Pixel 5x7","w":5,"h":7,"lineTop":0,"baseline":6,"capTop":0,"xTop":2,"glyphs":[{"id":32,"rows":[".....",".....",".....",".....",".....",".....","....."]},{"id":33,"rows":["..#..","..#..","..#..","..#..","..#..",".....","..#.."]},{"id":34,"rows":[".#.#.",".#.#.",".#.#.",".....",".....",".....","....."]},{"id":35,"rows":[".#.#.",".#.#.","#####",".#.#.","#####",".#.#.",".#.#."]},{"id":36,"rows":["..#..",".####","#.#..",".###.","..#.#","####.","..#.."]},{"id":37,"rows":["##...","##..#","...#.","..#..",".#...","#..##","...##"]},{"id":38,"rows":[".##..","#..#.","#.#..",".#...","#.#.#","#..#.",".##.#"]},{"id":39,"rows":["..#..","..#..","..#..",".....",".....",".....","....."]},{"id":40,"rows":["...#.","..#..",".#...",".#...",".#...","..#..","...#."]},{"id":41,"rows":[".#...","..#..","...#.","...#.","...#.","..#..",".#..."]},{"id":42,"rows":[".....","..#..","#.#.#",".###.","#.#.#","..#..","....."]},{"id":43,"rows":[".....","..#..","..#..","#####","..#..","..#..","....."]},{"id":44,"rows":[".....",".....",".....",".....","..#..","..#..",".#..."]},{"id":45,"rows":[".....",".....",".....",".###.",".....",".....","....."]},{"id":46,"rows":[".....",".....",".....",".....",".....",".##..",".##.."]},{"id":47,"rows":["....#","....#","...#.","..#..",".#...","#....","#...."]},{"id":48,"rows":[".###.","#...#","#..##","#.#.#","##..#","#...#",".###."]},{"id":49,"rows":["..#..",".##..","..#..","..#..","..#..","..#..",".###."]},{"id":50,"rows":[".###.","#...#","....#","...#.","..#..",".#...","#####"]},{"id":51,"rows":["####.","....#","....#",".###.","....#","....#","####."]},{"id":52,"rows":["...#.","..##.",".#.#.","#..#.","#####","...#.","...#."]},{"id":53,"rows":["#####","#....","####.","....#","....#","#...#",".###."]},{"id":54,"rows":["..##.",".#...","#....","####.","#...#","#...#",".###."]},{"id":55,"rows":["#####","....#","...#.","..#..",".#...",".#...",".#..."]},{"id":56,"rows":[".###.","#...#","#...#",".###.","#...#","#...#",".###."]},{"id":57,"rows":[".###.","#...#","#...#",".####","....#","...#.",".##.."]},{"id":58,"rows":[".....",".##..",".##..",".....",".##..",".##..","....."]},{"id":59,"rows":[".....",".##..",".##..",".....",".##..","..#..",".#..."]},{"id":60,"rows":["...#.","..#..",".#...","#....",".#...","..#..","...#."]},{"id":61,"rows":[".....",".....","#####",".....","#####",".....","....."]},{"id":62,"rows":[".#...","..#..","...#.","....#","...#.","..#..",".#..."]},{"id":63,"rows":[".###.","#...#","....#","...#.","..#..",".....","..#.."]},{"id":64,"rows":[".###.","#...#","#.###","#.#.#","#.###","#....",".###."]},{"id":65,"rows":[".###.","#...#","#...#","#####","#...#","#...#","#...#"]},{"id":66,"rows":["####.","#...#","#...#","####.","#...#","#...#","####."]},{"id":67,"rows":[".###.","#...#","#....","#....","#....","#...#",".###."]},{"id":68,"rows":["###..","#..#.","#...#","#...#","#...#","#..#.","###.."]},{"id":69,"rows":["#####","#....","#....","####.","#....","#....","#####"]},{"id":70,"rows":["#####","#....","#....","####.","#....","#....","#...."]},{"id":71,"rows":[".###.","#...#","#....","#.###","#...#","#...#",".####"]},{"id":72,"rows":["#...#","#...#","#...#","#####","#...#","#...#","#...#"]},{"id":73,"rows":[".###.","..#..","..#..","..#..","..#..","..#..",".###."]},{"id":74,"rows":["..###","...#.","...#.","...#.","...#.","#..#.",".##.."]},{"id":75,"rows":["#...#","#..#.","#.#..","##...","#.#..","#..#.","#...#"]},{"id":76,"rows":["#....","#....","#....","#....","#....","#....","#####"]},{"id":77,"rows":["#...#","##.##","#.#.#","#.#.#","#...#","#...#","#...#"]},{"id":78,"rows":["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"]},{"id":79,"rows":[".###.","#...#","#...#","#...#","#...#","#...#",".###."]},{"id":80,"rows":["####.","#...#","#...#","####.","#....","#....","#...."]},{"id":81,"rows":[".###.","#...#","#...#","#...#","#.#.#","#..#.",".##.#"]},{"id":82,"rows":["####.","#...#","#...#","####.","#.#..","#..#.","#...#"]},{"id":83,"rows":[".####","#....","#....",".###.","....#","....#","####."]},{"id":84,"rows":["#####","..#..","..#..","..#..","..#..","..#..","..#.."]},{"id":85,"rows":["#...#","#...#","#...#","#...#","#...#","#...#",".###."]},{"id":86,"rows":["#...#","#...#","#...#","#...#","#...#",".#.#.","..#.."]},{"id":87,"rows":["#...#","#...#","#...#","#.#.#","#.#.#","##.##","#...#"]},{"id":88,"rows":["#...#","#...#",".#.#.","..#..",".#.#.","#...#","#...#"]},{"id":89,"rows":["#...#","#...#",".#.#.","..#..","..#..","..#..","..#.."]},{"id":90,"rows":["#####","....#","...#.","..#..",".#...","#....","#####"]},{"id":91,"rows":[".###.",".#...",".#...",".#...",".#...",".#...",".###."]},{"id":92,"rows":["#....","#....",".#...","..#..","...#.","....#","....#"]},{"id":93,"rows":[".###.","...#.","...#.","...#.","...#.","...#.",".###."]},{"id":94,"rows":["..#..",".#.#.","#...#",".....",".....",".....","....."]},{"id":95,"rows":[".....",".....",".....",".....",".....",".....","#####"]},{"id":96,"rows":[".#...","..#..","...#.",".....",".....",".....","....."]},{"id":97,"rows":[".....",".....",".###.","....#",".####","#...#",".####"]},{"id":98,"rows":["#....","#....","####.","#...#","#...#","#...#","####."]},{"id":99,"rows":[".....",".....",".###.","#....","#....","#...#",".###."]},{"id":100,"rows":["....#","....#",".####","#...#","#...#","#...#",".####"]},{"id":101,"rows":[".....",".....",".###.","#...#","#####","#....",".###."]},{"id":102,"rows":["..##.",".#..#",".#...","###..",".#...",".#...",".#..."]},{"id":103,"rows":[".....",".....",".####","#...#","#...#",".####","....#"]},{"id":104,"rows":["#....","#....","####.","#...#","#...#","#...#","#...#"]},{"id":105,"rows":["..#..",".....",".##..","..#..","..#..","..#..",".###."]},{"id":106,"rows":["...#.",".....","...#.","...#.","...#.","#..#.",".##.."]},{"id":107,"rows":["#....","#....","#..#.","#.#..","##...","#.#..","#..#."]},{"id":108,"rows":[".##..","..#..","..#..","..#..","..#..","..#..",".###."]},{"id":109,"rows":[".....",".....","##.#.","#.#.#","#.#.#","#.#.#","#...#"]},{"id":110,"rows":[".....",".....","####.","#...#","#...#","#...#","#...#"]},{"id":111,"rows":[".....",".....",".###.","#...#","#...#","#...#",".###."]},{"id":112,"rows":[".....",".....","####.","#...#","####.","#....","#...."]},{"id":113,"rows":[".....",".....",".####","#...#",".####","....#","....#"]},{"id":114,"rows":[".....",".....","#.##.","##..#","#....","#....","#...."]},{"id":115,"rows":[".....",".....",".####","#....",".###.","....#","####."]},{"id":116,"rows":[".#...",".#...","###..",".#...",".#...",".#..#","..##."]},{"id":117,"rows":[".....",".....","#...#","#...#","#...#","#...#",".####"]},{"id":118,"rows":[".....",".....","#...#","#...#","#...#",".#.#.","..#.."]},{"id":119,"rows":[".....",".....","#...#","#.#.#","#.#.#","#.#.#",".#.#."]},{"id":120,"rows":[".....",".....","#...#",".#.#.","..#..",".#.#.","#...#"]},{"id":121,"rows":[".....",".....","#...#","#...#",".####","....#",".###."]},{"id":122,"rows":[".....",".....","#####","...#.","..#..",".#...","#####"]},{"id":123,"rows":["...##","..#..","..#..",".#...","..#..","..#..","...##"]},{"id":124,"rows":["..#..","..#..","..#..","..#..","..#..","..#..","..#.."]},{"id":125,"rows":["##...","..#..","..#..","...#.","..#..","..#..","##..."]},{"id":126,"rows":[".....",".....",".#..#","#.#.#","#..#.",".....","....."]},{"id":9829,"rows":[".....",".#.#.","#####","#####",".###.","..#..","....."]},{"id":9733,"rows":["..#..","..#..","#####",".###.",".###.",".#.#.","....."]},{"id":9670,"rows":["..#..",".###.","#####",".###.","..#..",".....","....."]},{"id":9679,"rows":[".....",".###.","#####","#####",".###.",".....","....."]},{"id":8593,"rows":["..#..",".###.","#####","..#..","..#..","..#..","..#.."]},{"id":8594,"rows":[".....","..#..","...#.","#####","...#.","..#..","....."]},{"id":8224,"rows":["..#..","..#..","#####","..#..","..#..","..#..","..#.."]},{"id":9632,"rows":[".....","#####","#####","#####","#####","#####","....."]}]},{"id":"arcade","name":"Arcade Bold 7x9","w":7,"h":9,"lineTop":0,"baseline":8,"capTop":0,"xTop":2,"glyphs":[{"id":32,"rows":[".......",".......",".......",".......",".......",".......",".......",".......","......."]},{"id":33,"rows":["...##..","...##..","...##..","...##..","...##..","...##..","...##..",".......","...##.."]},{"id":34,"rows":["..#.##.","..#.##.","..#.##.","..#.##.",".......",".......",".......",".......","......."]},{"id":35,"rows":["..#.##.","..#.##.",".######",".######","..#.##.",".######",".######","..#.##.","..#.##."]},{"id":36,"rows":["...##..","..#####",".#.##..",".#.##..","..####.","...#.##","...#.##",".#####.","...##.."]},{"id":37,"rows":[".###...",".###.##","....##.","....##.","...##..","..##...","..##...",".##.###","....###"]},{"id":38,"rows":["..###..",".##.##.",".#.##..",".#.##..","..##...",".#.#.##",".#.#.##",".##.##.","..##.##"]},{"id":39,"rows":["...##..","...##..","...##..","...##..",".......",".......",".......",".......","......."]},{"id":40,"rows":["....##.","...##..","..##...","..##...","..##...","..##...","..##...","...##..","....##."]},{"id":41,"rows":["..##...","...##..","....##.","....##.","....##.","....##.","....##.","...##..","..##..."]},{"id":42,"rows":[".......","...##..",".#.#.##",".#.#.##","..####.",".#.#.##",".#.#.##","...##..","......."]},{"id":43,"rows":[".......","...##..","...##..","...##..",".######","...##..","...##..","...##..","......."]},{"id":44,"rows":[".......",".......",".......",".......",".......","...##..","...##..","...##..","..##..."]},{"id":45,"rows":[".......",".......",".......",".......","..####.",".......",".......",".......","......."]},{"id":46,"rows":[".......",".......",".......",".......",".......",".......",".......","..###..","..###.."]},{"id":47,"rows":[".....##",".....##","....##.","....##.","...##..","..##...","..##...",".##....",".##...."]},{"id":48,"rows":["..####.",".##..##",".##.###",".##.###",".#.#.##",".###.##",".###.##",".##..##","..####."]},{"id":49,"rows":["...##..","..###..","...##..","...##..","...##..","...##..","...##..","...##..","..####."]},{"id":50,"rows":["..####.",".##..##",".....##",".....##","....##.","...##..","...##..","..##...",".######"]},{"id":51,"rows":[".#####.",".....##",".....##",".....##","..####.",".....##",".....##",".....##",".#####."]},{"id":52,"rows":["....##.","...###.","..#.##.","..#.##.",".##.##.",".######",".######","....##.","....##."]},{"id":53,"rows":[".######",".##....",".#####.",".#####.",".....##",".....##",".....##",".##..##","..####."]},{"id":54,"rows":["...###.","..##...",".##....",".##....",".#####.",".##..##",".##..##",".##..##","..####."]},{"id":55,"rows":[".######",".....##","....##.","....##.","...##..","..##...","..##...","..##...","..##..."]},{"id":56,"rows":["..####.",".##..##",".##..##",".##..##","..####.",".##..##",".##..##",".##..##","..####."]},{"id":57,"rows":["..####.",".##..##",".##..##",".##..##","..#####",".....##",".....##","....##.","..###.."]},{"id":58,"rows":[".......","..###..","..###..","..###..",".......","..###..","..###..","..###..","......."]},{"id":59,"rows":[".......","..###..","..###..","..###..",".......","..###..","..###..","...##..","..##..."]},{"id":60,"rows":["....##.","...##..","..##...","..##...",".##....","..##...","..##...","...##..","....##."]},{"id":61,"rows":[".......",".......",".######",".######",".......",".######",".######",".......","......."]},{"id":62,"rows":["..##...","...##..","....##.","....##.",".....##","....##.","....##.","...##..","..##..."]},{"id":63,"rows":["..####.",".##..##",".....##",".....##","....##.","...##..","...##..",".......","...##.."]},{"id":64,"rows":["..####.",".##..##",".#.####",".#.####",".#.#.##",".#.####",".#.####",".##....","..####."]},{"id":65,"rows":["..####.",".##..##",".##..##",".##..##",".######",".##..##",".##..##",".##..##",".##..##"]},{"id":66,"rows":[".#####.",".##..##",".##..##",".##..##",".#####.",".##..##",".##..##",".##..##",".#####."]},{"id":67,"rows":["..####.",".##..##",".##....",".##....",".##....",".##....",".##....",".##..##","..####."]},{"id":68,"rows":[".####..",".##.##.",".##..##",".##..##",".##..##",".##..##",".##..##",".##.##.",".####.."]},{"id":69,"rows":[".######",".##....",".##....",".##....",".#####.",".##....",".##....",".##....",".######"]},{"id":70,"rows":[".######",".##....",".##....",".##....",".#####.",".##....",".##....",".##....",".##...."]},{"id":71,"rows":["..####.",".##..##",".##....",".##....",".#.####",".##..##",".##..##",".##..##","..#####"]},{"id":72,"rows":[".##..##",".##..##",".##..##",".##..##",".######",".##..##",".##..##",".##..##",".##..##"]},{"id":73,"rows":["..####.","...##..","...##..","...##..","...##..","...##..","...##..","...##..","..####."]},{"id":74,"rows":["...####","....##.","....##.","....##.","....##.","....##.","....##.",".##.##.","..###.."]},{"id":75,"rows":[".##..##",".##.##.",".#.##..",".#.##..",".###...",".#.##..",".#.##..",".##.##.",".##..##"]},{"id":76,"rows":[".##....",".##....",".##....",".##....",".##....",".##....",".##....",".##....",".######"]},{"id":77,"rows":[".##..##",".##.###",".#.#.##",".#.#.##",".#.#.##",".##..##",".##..##",".##..##",".##..##"]},{"id":78,"rows":[".##..##",".###.##",".#.#.##",".#.#.##",".##.###",".##..##",".##..##",".##..##",".##..##"]},{"id":79,"rows":["..####.",".##..##",".##..##",".##..##",".##..##",".##..##",".##..##",".##..##","..####."]},{"id":80,"rows":[".#####.",".##..##",".##..##",".##..##",".#####.",".##....",".##....",".##....",".##...."]},{"id":81,"rows":["..####.",".##..##",".##..##",".##..##",".##..##",".#.#.##",".#.#.##",".##.##.","..##.##"]},{"id":82,"rows":[".#####.",".##..##",".##..##",".##..##",".#####.",".#.##..",".#.##..",".##.##.",".##..##"]},{"id":83,"rows":["..#####",".##....",".##....",".##....","..####.",".....##",".....##",".....##",".#####."]},{"id":84,"rows":[".######","...##..","...##..","...##..","...##..","...##..","...##..","...##..","...##.."]},{"id":85,"rows":[".##..##",".##..##",".##..##",".##..##",".##..##",".##..##",".##..##",".##..##","..####."]},{"id":86,"rows":[".##..##",".##..##",".##..##",".##..##",".##..##",".##..##",".##..##","..#.##.","...##.."]},{"id":87,"rows":[".##..##",".##..##",".##..##",".##..##",".#.#.##",".#.#.##",".#.#.##",".##.###",".##..##"]},{"id":88,"rows":[".##..##",".##..##","..#.##.","..#.##.","...##..","..#.##.","..#.##.",".##..##",".##..##"]},{"id":89,"rows":[".##..##",".##..##","..#.##.","..#.##.","...##..","...##..","...##..","...##..","...##.."]},{"id":90,"rows":[".######",".....##","....##.","....##.","...##..","..##...","..##...",".##....",".######"]},{"id":91,"rows":["..####.","..##...","..##...","..##...","..##...","..##...","..##...","..##...","..####."]},{"id":92,"rows":[".##....",".##....","..##...","..##...","...##..","....##.","....##.",".....##",".....##"]},{"id":93,"rows":["..####.","....##.","....##.","....##.","....##.","....##.","....##.","....##.","..####."]},{"id":94,"rows":["...##..","..#.##.",".##..##",".##..##",".......",".......",".......",".......","......."]},{"id":95,"rows":[".......",".......",".......",".......",".......",".......",".......",".......",".######"]},{"id":96,"rows":["..##...","...##..","....##.","....##.",".......",".......",".......",".......","......."]},{"id":97,"rows":[".......",".......","..####.","..####.",".....##","..#####","..#####",".##..##","..#####"]},{"id":98,"rows":[".##....",".##....",".#####.",".#####.",".##..##",".##..##",".##..##",".##..##",".#####."]},{"id":99,"rows":[".......",".......","..####.","..####.",".##....",".##....",".##....",".##..##","..####."]},{"id":100,"rows":[".....##",".....##","..#####","..#####",".##..##",".##..##",".##..##",".##..##","..#####"]},{"id":101,"rows":[".......",".......","..####.","..####.",".##..##",".######",".######",".##....","..####."]},{"id":102,"rows":["...###.","..##.##","..##...","..##...",".####..","..##...","..##...","..##...","..##..."]},{"id":103,"rows":[".......",".......","..#####","..#####",".##..##",".##..##",".##..##","..#####",".....##"]},{"id":104,"rows":[".##....",".##....",".#####.",".#####.",".##..##",".##..##",".##..##",".##..##",".##..##"]},{"id":105,"rows":["...##..",".......","..###..","..###..","...##..","...##..","...##..","...##..","..####."]},{"id":106,"rows":["....##.",".......","....##.","....##.","....##.","....##.","....##.",".##.##.","..###.."]},{"id":107,"rows":[".##....",".##....",".##.##.",".##.##.",".#.##..",".###...",".###...",".#.##..",".##.##."]},{"id":108,"rows":["..###..","...##..","...##..","...##..","...##..","...##..","...##..","...##..","..####."]},{"id":109,"rows":[".......",".......",".##.##.",".##.##.",".#.#.##",".#.#.##",".#.#.##",".#.#.##",".##..##"]},{"id":110,"rows":[".......",".......",".#####.",".#####.",".##..##",".##..##",".##..##",".##..##",".##..##"]},{"id":111,"rows":[".......",".......","..####.","..####.",".##..##",".##..##",".##..##",".##..##","..####."]},{"id":112,"rows":[".......",".......",".#####.",".#####.",".##..##",".#####.",".#####.",".##....",".##...."]},{"id":113,"rows":[".......",".......","..#####","..#####",".##..##","..#####","..#####",".....##",".....##"]},{"id":114,"rows":[".......",".......",".#.###.",".#.###.",".###.##",".##....",".##....",".##....",".##...."]},{"id":115,"rows":[".......",".......","..#####","..#####",".##....","..####.","..####.",".....##",".#####."]},{"id":116,"rows":["..##...","..##...",".####..",".####..","..##...","..##...","..##...","..##.##","...###."]},{"id":117,"rows":[".......",".......",".##..##",".##..##",".##..##",".##..##",".##..##",".##..##","..#####"]},{"id":118,"rows":[".......",".......",".##..##",".##..##",".##..##",".##..##",".##..##","..#.##.","...##.."]},{"id":119,"rows":[".......",".......",".##..##",".##..##",".#.#.##",".#.#.##",".#.#.##",".#.#.##","..#.##."]},{"id":120,"rows":[".......",".......",".##..##",".##..##","..#.##.","...##..","...##..","..#.##.",".##..##"]},{"id":121,"rows":[".......",".......",".##..##",".##..##",".##..##","..#####","..#####",".....##","..####."]},{"id":122,"rows":[".......",".......",".######",".######","....##.","...##..","...##..","..##...",".######"]},{"id":123,"rows":["....###","...##..","...##..","...##..","..##...","...##..","...##..","...##..","....###"]},{"id":124,"rows":["...##..","...##..","...##..","...##..","...##..","...##..","...##..","...##..","...##.."]},{"id":125,"rows":[".###...","...##..","...##..","...##..","....##.","...##..","...##..","...##..",".###..."]},{"id":126,"rows":[".......",".......","..##.##","..##.##",".#.#.##",".##.##.",".##.##.",".......","......."]},{"id":9829,"rows":[".......","..#.##.",".######",".######",".######","..####.","..####.","...##..","......."]},{"id":9733,"rows":["...##..","...##..",".######",".######","..####.","..####.","..####.","..#.##.","......."]},{"id":9670,"rows":["...##..","..####.",".######",".######","..####.","...##..","...##..",".......","......."]},{"id":9679,"rows":[".......","..####.",".######",".######",".######","..####.","..####.",".......","......."]},{"id":8593,"rows":["...##..","..####.",".######",".######","...##..","...##..","...##..","...##..","...##.."]},{"id":8594,"rows":[".......","...##..","....##.","....##.",".######","....##.","....##.","...##..","......."]},{"id":8224,"rows":["...##..","...##..",".######",".######","...##..","...##..","...##..","...##..","...##.."]},{"id":9632,"rows":[".......",".######",".######",".######",".######",".######",".######",".######","......."]}]},{"id":"tall","name":"Tall Condensed 5x9","w":5,"h":9,"lineTop":0,"baseline":8,"capTop":0,"xTop":3,"glyphs":[{"id":32,"rows":[".....",".....",".....",".....",".....",".....",".....",".....","....."]},{"id":33,"rows":["..#..","..#..","..#..","..#..","..#..","..#..","..#..",".....","..#.."]},{"id":34,"rows":[".#.#.",".#.#.",".#.#.",".#.#.",".....",".....",".....",".....","....."]},{"id":35,"rows":[".#.#.",".#.#.",".#.#.","#####",".#.#.","#####","#####",".#.#.",".#.#."]},{"id":36,"rows":["..#..",".####",".####","#.#..",".###.","..#.#","..#.#","####.","..#.."]},{"id":37,"rows":["##...","##..#","##..#","...#.","..#..",".#...",".#...","#..##","...##"]},{"id":38,"rows":[".##..","#..#.","#..#.","#.#..",".#...","#.#.#","#.#.#","#..#.",".##.#"]},{"id":39,"rows":["..#..","..#..","..#..","..#..",".....",".....",".....",".....","....."]},{"id":40,"rows":["...#.","..#..","..#..",".#...",".#...",".#...",".#...","..#..","...#."]},{"id":41,"rows":[".#...","..#..","..#..","...#.","...#.","...#.","...#.","..#..",".#..."]},{"id":42,"rows":[".....","..#..","..#..","#.#.#",".###.","#.#.#","#.#.#","..#..","....."]},{"id":43,"rows":[".....","..#..","..#..","..#..","#####","..#..","..#..","..#..","....."]},{"id":44,"rows":[".....",".....",".....",".....",".....","..#..","..#..","..#..",".#..."]},{"id":45,"rows":[".....",".....",".....",".....",".###.",".....",".....",".....","....."]},{"id":46,"rows":[".....",".....",".....",".....",".....",".....",".....",".##..",".##.."]},{"id":47,"rows":["....#","....#","....#","...#.","..#..",".#...",".#...","#....","#...."]},{"id":48,"rows":[".###.","#...#","#...#","#..##","#.#.#","##..#","##..#","#...#",".###."]},{"id":49,"rows":["..#..",".##..",".##..","..#..","..#..","..#..","..#..","..#..",".###."]},{"id":50,"rows":[".###.","#...#","#...#","....#","...#.","..#..","..#..",".#...","#####"]},{"id":51,"rows":["####.","....#","....#","....#",".###.","....#","....#","....#","####."]},{"id":52,"rows":["...#.","..##.","..##.",".#.#.","#..#.","#####","#####","...#.","...#."]},{"id":53,"rows":["#####","#....","#....","####.","....#","....#","....#","#...#",".###."]},{"id":54,"rows":["..##.",".#...",".#...","#....","####.","#...#","#...#","#...#",".###."]},{"id":55,"rows":["#####","....#","....#","...#.","..#..",".#...",".#...",".#...",".#..."]},{"id":56,"rows":[".###.","#...#","#...#","#...#",".###.","#...#","#...#","#...#",".###."]},{"id":57,"rows":[".###.","#...#","#...#","#...#",".####","....#","....#","...#.",".##.."]},{"id":58,"rows":[".....",".##..",".##..",".##..",".....",".##..",".##..",".##..","....."]},{"id":59,"rows":[".....",".##..",".##..",".##..",".....",".##..",".##..","..#..",".#..."]},{"id":60,"rows":["...#.","..#..","..#..",".#...","#....",".#...",".#...","..#..","...#."]},{"id":61,"rows":[".....",".....",".....","#####",".....","#####","#####",".....","....."]},{"id":62,"rows":[".#...","..#..","..#..","...#.","....#","...#.","...#.","..#..",".#..."]},{"id":63,"rows":[".###.","#...#","#...#","....#","...#.","..#..","..#..",".....","..#.."]},{"id":64,"rows":[".###.","#...#","#...#","#.###","#.#.#","#.###","#.###","#....",".###."]},{"id":65,"rows":[".###.","#...#","#...#","#...#","#####","#...#","#...#","#...#","#...#"]},{"id":66,"rows":["####.","#...#","#...#","#...#","####.","#...#","#...#","#...#","####."]},{"id":67,"rows":[".###.","#...#","#...#","#....","#....","#....","#....","#...#",".###."]},{"id":68,"rows":["###..","#..#.","#..#.","#...#","#...#","#...#","#...#","#..#.","###.."]},{"id":69,"rows":["#####","#....","#....","#....","####.","#....","#....","#....","#####"]},{"id":70,"rows":["#####","#....","#....","#....","####.","#....","#....","#....","#...."]},{"id":71,"rows":[".###.","#...#","#...#","#....","#.###","#...#","#...#","#...#",".####"]},{"id":72,"rows":["#...#","#...#","#...#","#...#","#####","#...#","#...#","#...#","#...#"]},{"id":73,"rows":[".###.","..#..","..#..","..#..","..#..","..#..","..#..","..#..",".###."]},{"id":74,"rows":["..###","...#.","...#.","...#.","...#.","...#.","...#.","#..#.",".##.."]},{"id":75,"rows":["#...#","#..#.","#..#.","#.#..","##...","#.#..","#.#..","#..#.","#...#"]},{"id":76,"rows":["#....","#....","#....","#....","#....","#....","#....","#....","#####"]},{"id":77,"rows":["#...#","##.##","##.##","#.#.#","#.#.#","#...#","#...#","#...#","#...#"]},{"id":78,"rows":["#...#","##..#","##..#","#.#.#","#..##","#...#","#...#","#...#","#...#"]},{"id":79,"rows":[".###.","#...#","#...#","#...#","#...#","#...#","#...#","#...#",".###."]},{"id":80,"rows":["####.","#...#","#...#","#...#","####.","#....","#....","#....","#...."]},{"id":81,"rows":[".###.","#...#","#...#","#...#","#...#","#.#.#","#.#.#","#..#.",".##.#"]},{"id":82,"rows":["####.","#...#","#...#","#...#","####.","#.#..","#.#..","#..#.","#...#"]},{"id":83,"rows":[".####","#....","#....","#....",".###.","....#","....#","....#","####."]},{"id":84,"rows":["#####","..#..","..#..","..#..","..#..","..#..","..#..","..#..","..#.."]},{"id":85,"rows":["#...#","#...#","#...#","#...#","#...#","#...#","#...#","#...#",".###."]},{"id":86,"rows":["#...#","#...#","#...#","#...#","#...#","#...#","#...#",".#.#.","..#.."]},{"id":87,"rows":["#...#","#...#","#...#","#...#","#.#.#","#.#.#","#.#.#","##.##","#...#"]},{"id":88,"rows":["#...#","#...#","#...#",".#.#.","..#..",".#.#.",".#.#.","#...#","#...#"]},{"id":89,"rows":["#...#","#...#","#...#",".#.#.","..#..","..#..","..#..","..#..","..#.."]},{"id":90,"rows":["#####","....#","....#","...#.","..#..",".#...",".#...","#....","#####"]},{"id":91,"rows":[".###.",".#...",".#...",".#...",".#...",".#...",".#...",".#...",".###."]},{"id":92,"rows":["#....","#....","#....",".#...","..#..","...#.","...#.","....#","....#"]},{"id":93,"rows":[".###.","...#.","...#.","...#.","...#.","...#.","...#.","...#.",".###."]},{"id":94,"rows":["..#..",".#.#.",".#.#.","#...#",".....",".....",".....",".....","....."]},{"id":95,"rows":[".....",".....",".....",".....",".....",".....",".....",".....","#####"]},{"id":96,"rows":[".#...","..#..","..#..","...#.",".....",".....",".....",".....","....."]},{"id":97,"rows":[".....",".....",".....",".###.","....#",".####",".####","#...#",".####"]},{"id":98,"rows":["#....","#....","#....","####.","#...#","#...#","#...#","#...#","####."]},{"id":99,"rows":[".....",".....",".....",".###.","#....","#....","#....","#...#",".###."]},{"id":100,"rows":["....#","....#","....#",".####","#...#","#...#","#...#","#...#",".####"]},{"id":101,"rows":[".....",".....",".....",".###.","#...#","#####","#####","#....",".###."]},{"id":102,"rows":["..##.",".#..#",".#..#",".#...","###..",".#...",".#...",".#...",".#..."]},{"id":103,"rows":[".....",".....",".....",".####","#...#","#...#","#...#",".####","....#"]},{"id":104,"rows":["#....","#....","#....","####.","#...#","#...#","#...#","#...#","#...#"]},{"id":105,"rows":["..#..",".....",".....",".##..","..#..","..#..","..#..","..#..",".###."]},{"id":106,"rows":["...#.",".....",".....","...#.","...#.","...#.","...#.","#..#.",".##.."]},{"id":107,"rows":["#....","#....","#....","#..#.","#.#..","##...","##...","#.#..","#..#."]},{"id":108,"rows":[".##..","..#..","..#..","..#..","..#..","..#..","..#..","..#..",".###."]},{"id":109,"rows":[".....",".....",".....","##.#.","#.#.#","#.#.#","#.#.#","#.#.#","#...#"]},{"id":110,"rows":[".....",".....",".....","####.","#...#","#...#","#...#","#...#","#...#"]},{"id":111,"rows":[".....",".....",".....",".###.","#...#","#...#","#...#","#...#",".###."]},{"id":112,"rows":[".....",".....",".....","####.","#...#","####.","####.","#....","#...."]},{"id":113,"rows":[".....",".....",".....",".####","#...#",".####",".####","....#","....#"]},{"id":114,"rows":[".....",".....",".....","#.##.","##..#","#....","#....","#....","#...."]},{"id":115,"rows":[".....",".....",".....",".####","#....",".###.",".###.","....#","####."]},{"id":116,"rows":[".#...",".#...",".#...","###..",".#...",".#...",".#...",".#..#","..##."]},{"id":117,"rows":[".....",".....",".....","#...#","#...#","#...#","#...#","#...#",".####"]},{"id":118,"rows":[".....",".....",".....","#...#","#...#","#...#","#...#",".#.#.","..#.."]},{"id":119,"rows":[".....",".....",".....","#...#","#.#.#","#.#.#","#.#.#","#.#.#",".#.#."]},{"id":120,"rows":[".....",".....",".....","#...#",".#.#.","..#..","..#..",".#.#.","#...#"]},{"id":121,"rows":[".....",".....",".....","#...#","#...#",".####",".####","....#",".###."]},{"id":122,"rows":[".....",".....",".....","#####","...#.","..#..","..#..",".#...","#####"]},{"id":123,"rows":["...##","..#..","..#..","..#..",".#...","..#..","..#..","..#..","...##"]},{"id":124,"rows":["..#..","..#..","..#..","..#..","..#..","..#..","..#..","..#..","..#.."]},{"id":125,"rows":["##...","..#..","..#..","..#..","...#.","..#..","..#..","..#..","##..."]},{"id":126,"rows":[".....",".....",".....",".#..#","#.#.#","#..#.","#..#.",".....","....."]},{"id":9829,"rows":[".....",".#.#.",".#.#.","#####","#####",".###.",".###.","..#..","....."]},{"id":9733,"rows":["..#..","..#..","..#..","#####",".###.",".###.",".###.",".#.#.","....."]},{"id":9670,"rows":["..#..",".###.",".###.","#####",".###.","..#..","..#..",".....","....."]},{"id":9679,"rows":[".....",".###.",".###.","#####","#####",".###.",".###.",".....","....."]},{"id":8593,"rows":["..#..",".###.",".###.","#####","..#..","..#..","..#..","..#..","..#.."]},{"id":8594,"rows":[".....","..#..","..#..","...#.","#####","...#.","...#.","..#..","....."]},{"id":8224,"rows":["..#..","..#..","..#..","#####","..#..","..#..","..#..","..#..","..#.."]},{"id":9632,"rows":[".....","#####","#####","#####","#####","#####","#####","#####","....."]}]},{"id":"scifi","name":"Sci-Fi Square 7x7","w":7,"h":7,"lineTop":0,"baseline":6,"capTop":0,"xTop":2,"glyphs":[{"id":32,"rows":[".......",".......",".......",".......",".......",".......","......."]},{"id":33,"rows":["...#...","...#...","...#...","...#...","...#...",".......","...#..."]},{"id":34,"rows":["..#.#..","..#.#..","..#.#..",".......",".......",".......","......."]},{"id":35,"rows":["..#.#..","..#.#..",".#####.","..#.#..",".#####.","..#.#..","..#.#.."]},{"id":36,"rows":["...#...","..####.",".#.#...","..###..","...#.#.",".####..","...#..."]},{"id":37,"rows":[".##....",".##..#.","....#..","...#...","..#....",".#..##.","....##."]},{"id":38,"rows":["..##...",".#..#..",".#.#...","..#....",".#.#.#.",".#..#..","..##.#."]},{"id":39,"rows":["...#...","...#...","...#...",".......",".......",".......","......."]},{"id":40,"rows":["....#..","...#...","..#....","..#....","..#....","...#...","....#.."]},{"id":41,"rows":["..#....","...#...","....#..","....#..","....#..","...#...","..#...."]},{"id":42,"rows":[".......","...#...",".#.#.#.","..###..",".#.#.#.","...#...","......."]},{"id":43,"rows":[".......","...#...","...#...",".#####.","...#...","...#...","......."]},{"id":44,"rows":[".......",".......",".......",".......","...#...","...#...","..#...."]},{"id":45,"rows":[".......",".......",".......","..###..",".......",".......","......."]},{"id":46,"rows":[".......",".......",".......",".......",".......","..##...","..##..."]},{"id":47,"rows":[".....#.",".....#.","....#..","...#...","..#....",".#.....",".#....."]},{"id":48,"rows":["..###..",".#...#.",".#..##.",".#.#.#.",".##..#.",".#...#.","..###.."]},{"id":49,"rows":["...#...","..##...","...#...","...#...","...#...","...#...","..###.."]},{"id":50,"rows":["..###..",".#...#.",".....#.","....#..","...#...","..#....",".#####."]},{"id":51,"rows":[".####..",".....#.",".....#.","..###..",".....#.",".....#.",".####.."]},{"id":52,"rows":["....#..","...##..","..#.#..",".#..#..",".#####.","....#..","....#.."]},{"id":53,"rows":[".#####.",".#.....",".####..",".....#.",".....#.",".#...#.","..###.."]},{"id":54,"rows":["...##..","..#....",".#.....",".####..",".#...#.",".#...#.","..###.."]},{"id":55,"rows":[".#####.",".....#.","....#..","...#...","..#....","..#....","..#...."]},{"id":56,"rows":["..###..",".#...#.",".#...#.","..###..",".#...#.",".#...#.","..###.."]},{"id":57,"rows":["..###..",".#...#.",".#...#.","..####.",".....#.","....#..","..##..."]},{"id":58,"rows":[".......","..##...","..##...",".......","..##...","..##...","......."]},{"id":59,"rows":[".......","..##...","..##...",".......","..##...","...#...","..#...."]},{"id":60,"rows":["....#..","...#...","..#....",".#.....","..#....","...#...","....#.."]},{"id":61,"rows":[".......",".......",".#####.",".......",".#####.",".......","......."]},{"id":62,"rows":["..#....","...#...","....#..",".....#.","....#..","...#...","..#...."]},{"id":63,"rows":["..###..",".#...#.",".....#.","....#..","...#...",".......","...#..."]},{"id":64,"rows":["..###..",".#...#.",".#.###.",".#.#.#.",".#.###.",".#.....","..###.."]},{"id":65,"rows":["..###..",".#...#.",".#...#.",".#####.",".#...#.",".#...#.",".#...#."]},{"id":66,"rows":[".####..",".#...#.",".#...#.",".####..",".#...#.",".#...#.",".####.."]},{"id":67,"rows":["..###..",".#...#.",".#.....",".#.....",".#.....",".#...#.","..###.."]},{"id":68,"rows":[".###...",".#..#..",".#...#.",".#...#.",".#...#.",".#..#..",".###..."]},{"id":69,"rows":[".#####.",".#.....",".#.....",".####..",".#.....",".#.....",".#####."]},{"id":70,"rows":[".#####.",".#.....",".#.....",".####..",".#.....",".#.....",".#....."]},{"id":71,"rows":["..###..",".#...#.",".#.....",".#.###.",".#...#.",".#...#.","..####."]},{"id":72,"rows":[".#...#.",".#...#.",".#...#.",".#####.",".#...#.",".#...#.",".#...#."]},{"id":73,"rows":["..###..","...#...","...#...","...#...","...#...","...#...","..###.."]},{"id":74,"rows":["...###.","....#..","....#..","....#..","....#..",".#..#..","..##..."]},{"id":75,"rows":[".#...#.",".#..#..",".#.#...",".##....",".#.#...",".#..#..",".#...#."]},{"id":76,"rows":[".#.....",".#.....",".#.....",".#.....",".#.....",".#.....",".#####."]},{"id":77,"rows":[".#...#.",".##.##.",".#.#.#.",".#.#.#.",".#...#.",".#...#.",".#...#."]},{"id":78,"rows":[".#...#.",".##..#.",".#.#.#.",".#..##.",".#...#.",".#...#.",".#...#."]},{"id":79,"rows":["..###..",".#...#.",".#...#.",".#...#.",".#...#.",".#...#.","..###.."]},{"id":80,"rows":[".####..",".#...#.",".#...#.",".####..",".#.....",".#.....",".#....."]},{"id":81,"rows":["..###..",".#...#.",".#...#.",".#...#.",".#.#.#.",".#..#..","..##.#."]},{"id":82,"rows":[".####..",".#...#.",".#...#.",".####..",".#.#...",".#..#..",".#...#."]},{"id":83,"rows":["..####.",".#.....",".#.....","..###..",".....#.",".....#.",".####.."]},{"id":84,"rows":[".#####.","...#...","...#...","...#...","...#...","...#...","...#..."]},{"id":85,"rows":[".#...#.",".#...#.",".#...#.",".#...#.",".#...#.",".#...#.","..###.."]},{"id":86,"rows":[".#...#.",".#...#.",".#...#.",".#...#.",".#...#.","..#.#..","...#..."]},{"id":87,"rows":[".#...#.",".#...#.",".#...#.",".#.#.#.",".#.#.#.",".##.##.",".#...#."]},{"id":88,"rows":[".#...#.",".#...#.","..#.#..","...#...","..#.#..",".#...#.",".#...#."]},{"id":89,"rows":[".#...#.",".#...#.","..#.#..","...#...","...#...","...#...","...#..."]},{"id":90,"rows":[".#####.",".....#.","....#..","...#...","..#....",".#.....",".#####."]},{"id":91,"rows":["..###..","..#....","..#....","..#....","..#....","..#....","..###.."]},{"id":92,"rows":[".#.....",".#.....","..#....","...#...","....#..",".....#.",".....#."]},{"id":93,"rows":["..###..","....#..","....#..","....#..","....#..","....#..","..###.."]},{"id":94,"rows":["...#...","..#.#..",".#...#.",".......",".......",".......","......."]},{"id":95,"rows":[".......",".......",".......",".......",".......",".......",".#####."]},{"id":96,"rows":["..#....","...#...","....#..",".......",".......",".......","......."]},{"id":97,"rows":[".......",".......","..###..",".....#.","..####.",".#...#.","..####."]},{"id":98,"rows":[".#.....",".#.....",".####..",".#...#.",".#...#.",".#...#.",".####.."]},{"id":99,"rows":[".......",".......","..###..",".#.....",".#.....",".#...#.","..###.."]},{"id":100,"rows":[".....#.",".....#.","..####.",".#...#.",".#...#.",".#...#.","..####."]},{"id":101,"rows":[".......",".......","..###..",".#...#.",".#####.",".#.....","..###.."]},{"id":102,"rows":["...##..","..#..#.","..#....",".###...","..#....","..#....","..#...."]},{"id":103,"rows":[".......",".......","..####.",".#...#.",".#...#.","..####.",".....#."]},{"id":104,"rows":[".#.....",".#.....",".####..",".#...#.",".#...#.",".#...#.",".#...#."]},{"id":105,"rows":["...#...",".......","..##...","...#...","...#...","...#...","..###.."]},{"id":106,"rows":["....#..",".......","....#..","....#..","....#..",".#..#..","..##..."]},{"id":107,"rows":[".#.....",".#.....",".#..#..",".#.#...",".##....",".#.#...",".#..#.."]},{"id":108,"rows":["..##...","...#...","...#...","...#...","...#...","...#...","..###.."]},{"id":109,"rows":[".......",".......",".##.#..",".#.#.#.",".#.#.#.",".#.#.#.",".#...#."]},{"id":110,"rows":[".......",".......",".####..",".#...#.",".#...#.",".#...#.",".#...#."]},{"id":111,"rows":[".......",".......","..###..",".#...#.",".#...#.",".#...#.","..###.."]},{"id":112,"rows":[".......",".......",".####..",".#...#.",".####..",".#.....",".#....."]},{"id":113,"rows":[".......",".......","..####.",".#...#.","..####.",".....#.",".....#."]},{"id":114,"rows":[".......",".......",".#.##..",".##..#.",".#.....",".#.....",".#....."]},{"id":115,"rows":[".......",".......","..####.",".#.....","..###..",".....#.",".####.."]},{"id":116,"rows":["..#....","..#....",".###...","..#....","..#....","..#..#.","...##.."]},{"id":117,"rows":[".......",".......",".#...#.",".#...#.",".#...#.",".#...#.","..####."]},{"id":118,"rows":[".......",".......",".#...#.",".#...#.",".#...#.","..#.#..","...#..."]},{"id":119,"rows":[".......",".......",".#...#.",".#.#.#.",".#.#.#.",".#.#.#.","..#.#.."]},{"id":120,"rows":[".......",".......",".#...#.","..#.#..","...#...","..#.#..",".#...#."]},{"id":121,"rows":[".......",".......",".#...#.",".#...#.","..####.",".....#.","..###.."]},{"id":122,"rows":[".......",".......",".#####.","....#..","...#...","..#....",".#####."]},{"id":123,"rows":["....##.","...#...","...#...","..#....","...#...","...#...","....##."]},{"id":124,"rows":["...#...","...#...","...#...","...#...","...#...","...#...","...#..."]},{"id":125,"rows":[".##....","...#...","...#...","....#..","...#...","...#...",".##...."]},{"id":126,"rows":[".......",".......","..#..#.",".#.#.#.",".#..#..",".......","......."]},{"id":9829,"rows":[".......","..#.#..",".#####.",".#####.","...#...","...#...","......."]},{"id":9733,"rows":["...#...","...#...",".#####.","..###..","..###..","..#.#..","......."]},{"id":9670,"rows":["...#...","...#...",".#####.","...#...","...#...",".......","......."]},{"id":9679,"rows":[".......","...#...",".#####.",".#####.","...#...",".......","......."]},{"id":8593,"rows":["...#...","..###..",".#####.","...#...","...#...","...#...","...#..."]},{"id":8594,"rows":[".......","...#...","....#..",".#####.","....#..","...#...","......."]},{"id":8224,"rows":["...#...","...#...",".#####.","...#...","...#...","...#...","...#..."]},{"id":9632,"rows":[".......","..###..",".#####.",".#####.",".#####.","..###..","......."]}]},{"id":"serif","name":"Serif Fantasy 7x9","w":7,"h":9,"lineTop":1,"baseline":7,"capTop":1,"xTop":3,"glyphs":[{"id":32,"rows":[".......",".......",".......",".......",".......",".......",".......",".......","......."]},{"id":33,"rows":[".......","...#...","...#...","...#...","...#...","...#...",".......","...#...","......."]},{"id":34,"rows":[".......","..#.#..","..#.#..","..#.#..",".......",".......",".......",".......","......."]},{"id":35,"rows":[".......","..#.#..","..#.#..",".#####.","..#.#..",".#####.","..#.#..","..#.#..","......."]},{"id":36,"rows":[".......","...#...","..####.",".#.#...","..###..","...#.#.",".####..","...#...","......."]},{"id":37,"rows":[".......",".##....",".##..#.","....#..","...#...","..#....",".#..##.","....##.","......."]},{"id":38,"rows":[".......","..##...",".#..#..",".#.#...","..#....",".#.#.#.",".#..#..","..##.#.","......."]},{"id":39,"rows":[".......","...#...","...#...","...#...",".......",".......",".......",".......","......."]},{"id":40,"rows":[".......","....#..","...#...","..#....","..#....","..#....","...#...","....#..","......."]},{"id":41,"rows":[".......","..#....","...#...","....#..","....#..","....#..","...#...","..#....","......."]},{"id":42,"rows":[".......",".......","...#...",".#.#.#.","..###..",".#.#.#.","...#...",".......","......."]},{"id":43,"rows":[".......",".......","...#...","...#...",".#####.","...#...","...#...",".......","......."]},{"id":44,"rows":[".......",".......",".......",".......",".......","...#...","...#...","..#....","......."]},{"id":45,"rows":[".......",".......",".......",".......","..###..",".......",".......",".......","......."]},{"id":46,"rows":[".......",".......",".......",".......",".......",".......","..##...","..##...","......."]},{"id":47,"rows":[".......",".....#.",".....#.","....#..","...#...","..#....",".#.....",".#.....","......."]},{"id":48,"rows":[".......","..###..",".#...#.",".#..##.",".#.#.#.",".##..#.",".#...#.","..###..","......."]},{"id":49,"rows":[".......","..###..","..##...","...#...","...#...","...#...","...#...","..###..","......."]},{"id":50,"rows":[".......","..###..",".#...#.",".....#.","....#..","...#...","..#....",".#####.","......."]},{"id":51,"rows":[".......",".####..",".....#.",".....#.","..###..",".....#.",".....#.",".####..","......."]},{"id":52,"rows":[".......","...###.","...##..","..#.#..",".#..#..",".#####.","....#..","...###.","......."]},{"id":53,"rows":[".......",".#####.",".#.....",".####..",".....#.",".....#.",".#...#.","..###..","......."]},{"id":54,"rows":[".......","...##..","..#....",".#.....",".####..",".#...#.",".#...#.","..###..","......."]},{"id":55,"rows":[".......",".#####.",".....#.","....#..","...#...","..#....","..#....",".###...","......."]},{"id":56,"rows":[".......","..###..",".#...#.",".#...#.","..###..",".#...#.",".#...#.","..###..","......."]},{"id":57,"rows":[".......","..###..",".#...#.",".#...#.","..####.",".....#.","....#..","..##...","......."]},{"id":58,"rows":[".......",".......","..##...","..##...",".......","..##...","..##...",".......","......."]},{"id":59,"rows":[".......",".......","..##...","..##...",".......","..##...","...#...","..#....","......."]},{"id":60,"rows":[".......","....#..","...#...","..#....",".#.....","..#....","...#...","....#..","......."]},{"id":61,"rows":[".......",".......",".......",".#####.",".......",".#####.",".......",".......","......."]},{"id":62,"rows":[".......","..#....","...#...","....#..",".....#.","....#..","...#...","..#....","......."]},{"id":63,"rows":[".......","..###..",".#...#.",".....#.","....#..","...#...",".......","...#...","......."]},{"id":64,"rows":[".......","..###..",".#...#.",".#.###.",".#.#.#.",".#.###.",".#.....","..###..","......."]},{"id":65,"rows":[".......","..###..",".#...#.",".#...#.",".#####.",".#...#.",".#...#.","###.###","......."]},{"id":66,"rows":[".......",".####..",".#...#.",".#...#.",".####..",".#...#.",".#...#.",".####..","......."]},{"id":67,"rows":[".......","..###..",".#...#.",".#.....",".#.....",".#.....",".#...#.","..###..","......."]},{"id":68,"rows":[".......",".###...",".#..#..",".#...#.",".#...#.",".#...#.",".#..#..",".###...","......."]},{"id":69,"rows":[".......",".#####.",".#.....",".#.....",".####..",".#.....",".#.....",".#####.","......."]},{"id":70,"rows":[".......",".#####.",".#.....",".#.....",".####..",".#.....",".#.....","###....","......."]},{"id":71,"rows":[".......","..###..",".#...#.",".#.....",".#.###.",".#...#.",".#...#.","..####.","......."]},{"id":72,"rows":[".......","###.###",".#...#.",".#...#.",".#####.",".#...#.",".#...#.","###.###","......."]},{"id":73,"rows":[".......","..###..","...#...","...#...","...#...","...#...","...#...","..###..","......."]},{"id":74,"rows":[".......","...###.","....#..","....#..","....#..","....#..",".#..#..","..##...","......."]},{"id":75,"rows":[".......","###..#.",".#..#..",".#.#...",".##....",".#.#...",".#..#..","###..#.","......."]},{"id":76,"rows":[".......","###....",".#.....",".#.....",".#.....",".#.....",".#.....",".#####.","......."]},{"id":77,"rows":[".......","###.###",".##.##.",".#.#.#.",".#.#.#.",".#...#.",".#...#.","###.###","......."]},{"id":78,"rows":[".......","###.###",".##..#.",".#.#.#.",".#..##.",".#...#.",".#...#.","###.###","......."]},{"id":79,"rows":[".......","..###..",".#...#.",".#...#.",".#...#.",".#...#.",".#...#.","..###..","......."]},{"id":80,"rows":[".......",".####..",".#...#.",".#...#.",".####..",".#.....",".#.....","###....","......."]},{"id":81,"rows":[".......","..###..",".#...#.",".#...#.",".#...#.",".#.#.#.",".#..#..","..##.#.","......."]},{"id":82,"rows":[".......",".####..",".#...#.",".#...#.",".####..",".#.#...",".#..#..","###..#.","......."]},{"id":83,"rows":[".......","..####.",".#.....",".#.....","..###..",".....#.",".....#.",".####..","......."]},{"id":84,"rows":[".......",".#####.","...#...","...#...","...#...","...#...","...#...","..###..","......."]},{"id":85,"rows":[".......","###.###",".#...#.",".#...#.",".#...#.",".#...#.",".#...#.","..###..","......."]},{"id":86,"rows":[".......","###.###",".#...#.",".#...#.",".#...#.",".#...#.","..#.#..","...#...","......."]},{"id":87,"rows":[".......","###.###",".#...#.",".#...#.",".#####.",".#.#.#.",".##.##.","###.###","......."]},{"id":88,"rows":[".......","###.###",".#...#.","..#.#..","...#...","..#.#..",".#...#.","###.###","......."]},{"id":89,"rows":[".......","###.###",".#...#.","..#.#..","...#...","...#...","...#...","..###..","......."]},{"id":90,"rows":[".......",".#####.",".....#.","....#..","...#...","..#....",".#.....",".#####.","......."]},{"id":91,"rows":[".......","..###..","..#....","..#....","..#....","..#....","..#....","..###..","......."]},{"id":92,"rows":[".......",".#.....",".#.....","..#....","...#...","....#..",".....#.",".....#.","......."]},{"id":93,"rows":[".......","..###..","....#..","....#..","....#..","....#..","....#..","..###..","......."]},{"id":94,"rows":[".......","...#...","..#.#..",".#...#.",".......",".......",".......",".......","......."]},{"id":95,"rows":[".......",".......",".......",".......",".......",".......",".......",".#####.","......."]},{"id":96,"rows":[".......","..#....","...#...","....#..",".......",".......",".......",".......","......."]},{"id":97,"rows":[".......",".......",".......","..###..",".....#.","..####.",".#...#.","..####.","......."]},{"id":98,"rows":[".......","###....",".#.....",".####..",".#...#.",".#...#.",".#...#.",".####..","......."]},{"id":99,"rows":[".......",".......",".......","..###..",".#.....",".#.....",".#...#.","..###..","......."]},{"id":100,"rows":[".......","....###",".....#.","..####.",".#...#.",".#...#.",".#...#.","..####.","......."]},{"id":101,"rows":[".......",".......",".......","..###..",".#...#.",".#####.",".#.....","..###..","......."]},{"id":102,"rows":[".......","...##..","..#..#.","..#....",".###...","..#....","..#....",".###...","......."]},{"id":103,"rows":[".......",".......",".......","..####.",".#...#.",".#...#.","..####.","....###","......."]},{"id":104,"rows":[".......","###....",".#.....",".####..",".#...#.",".#...#.",".#...#.","###.###","......."]},{"id":105,"rows":[".......","...#...",".......","..##...","...#...","...#...","...#...","..###..","......."]},{"id":106,"rows":[".......","....#..",".......","...###.","....#..","....#..",".#..#..","..##...","......."]},{"id":107,"rows":[".......","###....",".#.....",".#..#..",".#.#...",".##....",".#.#...","###.#..","......."]},{"id":108,"rows":[".......","..##...","...#...","...#...","...#...","...#...","...#...","..###..","......."]},{"id":109,"rows":[".......",".......",".......",".##.#..",".#.#.#.",".#.#.#.",".#.#.#.","###.###","......."]},{"id":110,"rows":[".......",".......",".......",".####..",".#...#.",".#...#.",".#...#.","###.###","......."]},{"id":111,"rows":[".......",".......",".......","..###..",".#...#.",".#...#.",".#...#.","..###..","......."]},{"id":112,"rows":[".......",".......",".......",".####..",".#...#.",".####..",".#.....","###....","......."]},{"id":113,"rows":[".......",".......",".......","..####.",".#...#.","..####.",".....#.","....###","......."]},{"id":114,"rows":[".......",".......",".......","#####..",".##..#.",".#.....",".#.....","###....","......."]},{"id":115,"rows":[".......",".......",".......","..####.",".#.....","..###..",".....#.",".####..","......."]},{"id":116,"rows":[".......",".###...","..#....",".###...","..#....","..#....","..#..#.","...##..","......."]},{"id":117,"rows":[".......",".......",".......","###.###",".#...#.",".#...#.",".#...#.","..####.","......."]},{"id":118,"rows":[".......",".......",".......","###.###",".#...#.",".#...#.","..#.#..","...#...","......."]},{"id":119,"rows":[".......",".......",".......","###.###",".#####.",".#.#.#.",".#.#.#.","..#.#..","......."]},{"id":120,"rows":[".......",".......",".......",".#...#.","..#.#..","...#...","..#.#..",".#...#.","......."]},{"id":121,"rows":[".......",".......",".......","###.###",".#...#.","..####.",".....#.","..###..","......."]},{"id":122,"rows":[".......",".......",".......",".#####.","....#..","...#...","..#....",".#####.","......."]},{"id":123,"rows":[".......","....##.","...#...","...#...","..#....","...#...","...#...","....##.","......."]},{"id":124,"rows":[".......","...#...","...#...","...#...","...#...","...#...","...#...","...#...","......."]},{"id":125,"rows":[".......",".##....","...#...","...#...","....#..","...#...","...#...",".##....","......."]},{"id":126,"rows":[".......",".......",".......","..#..#.",".#.#.#.",".#..#..",".......",".......","......."]},{"id":9829,"rows":[".......",".......","..#.#..",".#####.",".#####.","..###..","...#...",".......","......."]},{"id":9733,"rows":[".......","...#...","...#...",".#####.","..###..","..###..","..#.#..",".......","......."]},{"id":9670,"rows":[".......","...#...","..###..",".#####.","..###..","...#...",".......",".......","......."]},{"id":9679,"rows":[".......",".......","..###..",".#####.",".#####.","..###..",".......",".......","......."]},{"id":8593,"rows":[".......","...#...","..###..",".#####.","...#...","...#...","...#...","...#...","......."]},{"id":8594,"rows":[".......",".......","...#...","....#..",".#####.","....#..","...#...",".......","......."]},{"id":8224,"rows":[".......","...#...","...#...",".#####.","...#...","...#...","...#...","...#...","......."]},{"id":9632,"rows":[".......",".......",".#####.",".#####.",".#####.",".#####.",".#####.",".......","......."]}]},{"id":"cozy","name":"Cozy Rounded 6x8","w":6,"h":8,"lineTop":0,"baseline":7,"capTop":0,"xTop":2,"glyphs":[{"id":32,"rows":["......","......","......","......","......","......","......","......"]},{"id":33,"rows":["..##..","..##..","..##..","..##..","..##..","..##..","......","..##.."]},{"id":34,"rows":[".#.##.",".#.##.",".#.##.","......","......","......","......","......"]},{"id":35,"rows":[".#.##.",".#.##.","######",".#.##.","######","######",".#.##.",".#.##."]},{"id":36,"rows":["..##..",".#####","#.##..",".####.","..#.##","..#.##","#####.","..##.."]},{"id":37,"rows":["###...","###.##","...##.","..##..",".##...",".##...","##.###","...###"]},{"id":38,"rows":[".###..","##.##.","#.##..",".##...","#.#.##","#.#.##","##.##.",".##.##"]},{"id":39,"rows":["..##..","..##..","..##..","......","......","......","......","......"]},{"id":40,"rows":["...##.","..##..",".##...",".##...",".##...",".##...","..##..","...##."]},{"id":41,"rows":[".##...","..##..","...##.","...##.","...##.","...##.","..##..",".##..."]},{"id":42,"rows":["......","..##..","#.#.##",".####.","#.#.##","#.#.##","..##..","......"]},{"id":43,"rows":["......","..##..","..##..","######","..##..","..##..","..##..","......"]},{"id":44,"rows":["......","......","......","......","..##..","..##..","..##..",".##..."]},{"id":45,"rows":["......","......","......",".####.","......","......","......","......"]},{"id":46,"rows":["......","......","......","......","......","......",".###..",".###.."]},{"id":47,"rows":["....##","....##","...##.","..##..",".##...",".##...","##....","##...."]},{"id":48,"rows":[".####.","##..##","##.###","#.#.##","###.##","##..##","##..##",".####."]},{"id":49,"rows":["..##..",".###..","..##..","..##..","..##..","..##..","..##..",".####."]},{"id":50,"rows":[".####.","##..##","....##","...##.","..##..","..##..",".##...","######"]},{"id":51,"rows":["#####.","....##","....##",".####.","....##","....##","....##","#####."]},{"id":52,"rows":["...##.","..###.",".#.##.","##.##.","######",".#####","...##.","...##."]},{"id":53,"rows":[".#####","##....",".####.","....##","....##","....##","##..##",".####."]},{"id":54,"rows":["..###.",".##...","##....","#####.","##..##","##..##","##..##",".####."]},{"id":55,"rows":["######","....##","...##.","..##..",".##...",".##...",".##...",".##..."]},{"id":56,"rows":[".####.","##..##","##..##",".####.","##..##","##..##","##..##",".####."]},{"id":57,"rows":[".####.","##..##","##..##",".#####","....##","....##","...##.",".###.."]},{"id":58,"rows":["......",".###..",".###..","......","..#...",".###..","..#...","......"]},{"id":59,"rows":["......",".###..",".###..","......",".##...",".###..","..##..",".##..."]},{"id":60,"rows":["...##.","..##..",".##...","##....",".##...",".##...","..##..","...##."]},{"id":61,"rows":["......","......","######","......","######","######","......","......"]},{"id":62,"rows":[".##...","..##..","...##.","....##","...##.","...##.","..##..",".##..."]},{"id":63,"rows":[".####.","##..##","....##","...##.","..##..","..##..","......","..##.."]},{"id":64,"rows":[".####.","##..##","#.####","#.#.##","#.####","#..##.","##....",".####."]},{"id":65,"rows":[".####.","##..##","##..##","######","##..##","##..##","##..##","##..##"]},{"id":66,"rows":[".####.","##..##","##..##","#####.","##..##","##..##","##..##",".####."]},{"id":67,"rows":[".####.","##..##","##....","##....","##....","##....","##..##",".####."]},{"id":68,"rows":[".###..","##.##.","##..##","##..##","##..##","##..##","##.##.",".###.."]},{"id":69,"rows":[".#####","##....","##....","#####.","##....","##....","##....",".#####"]},{"id":70,"rows":[".#####","##....","##....","#####.","##....","##....","##....","##...."]},{"id":71,"rows":[".####.","##..##","##....","#.###.","##..##","##..##","##..##",".####."]},{"id":72,"rows":["##..##","##..##","##..##","######","##..##","##..##","##..##","##..##"]},{"id":73,"rows":[".####.","..##..","..##..","..##..","..##..","..##..","..##..",".####."]},{"id":74,"rows":["..####","...##.","...##.","...##.","...##.","...##.","##.##.",".###.."]},{"id":75,"rows":["##..##","##.##.","#.##..","###...","#.##..","#.##..","##.##.","##..##"]},{"id":76,"rows":["##....","##....","##....","##....","##....","##....","##....",".#####"]},{"id":77,"rows":["##..##","##.###","#.#.##","#.#.##","##..##","##..##","##..##","##..##"]},{"id":78,"rows":["##..##","###.##","#.#.##","##.###","##..##","##..##","##..##","##..##"]},{"id":79,"rows":[".####.","##..##","##..##","##..##","##..##","##..##","##..##",".####."]},{"id":80,"rows":[".####.","##..##","##..##","#####.","##....","##....","##....","##...."]},{"id":81,"rows":[".####.","##..##","##..##","##..##","#.#.##","#.#.##","##.##.",".##.##"]},{"id":82,"rows":[".####.","##..##","##..##","#####.","#.##..","#.##..","##.##.","##..##"]},{"id":83,"rows":[".#####","##....","##....",".####.","....##","....##","....##","#####."]},{"id":84,"rows":["######","..##..","..##..","..##..","..##..","..##..","..##..","..##.."]},{"id":85,"rows":["##..##","##..##","##..##","##..##","##..##","##..##","##..##",".####."]},{"id":86,"rows":["##..##","##..##","##..##","##..##","##..##","##..##",".#.##.","..##.."]},{"id":87,"rows":["##..##","##..##","##..##","#.#.##","#.#.##","#.#.##","##.###","##..##"]},{"id":88,"rows":["##..##","##..##",".#.##.","..##..",".#.##.",".#.##.","##..##","##..##"]},{"id":89,"rows":["##..##","##..##",".#.##.","..##..","..##..","..##..","..##..","..##.."]},{"id":90,"rows":["######","....##","...##.","..##..",".##...",".##...","##....","######"]},{"id":91,"rows":["..###.",".##...",".##...",".##...",".##...",".##...",".##...","..###."]},{"id":92,"rows":["##....","##....",".##...","..##..","...##.","...##.","....##","....##"]},{"id":93,"rows":[".###..","...##.","...##.","...##.","...##.","...##.","...##.",".###.."]},{"id":94,"rows":["..##..",".#.##.","##..##","......","......","......","......","......"]},{"id":95,"rows":["......","......","......","......","......","......","......","######"]},{"id":96,"rows":[".##...","..##..","...##.","......","......","......","......","......"]},{"id":97,"rows":["......","......",".####.","....##","..####",".#####","##..##",".####."]},{"id":98,"rows":["##....","##....","#####.","##..##","##..##","##..##","##..##",".####."]},{"id":99,"rows":["......","......",".####.","##....","##....","##....","##..##",".####."]},{"id":100,"rows":["....##","....##",".#####","##..##","##..##","##..##","##..##",".####."]},{"id":101,"rows":["......","......",".####.","##..##","######","#####.","##....",".####."]},{"id":102,"rows":["..###.",".##.##",".##...","####..",".##...",".##...",".##...",".##..."]},{"id":103,"rows":["......","......",".####.","##..##","##..##","##..##",".#####","....##"]},{"id":104,"rows":["##....","##....","#####.","##..##","##..##","##..##","##..##","##..##"]},{"id":105,"rows":["..##..","......",".##...","..##..","..##..","..##..","..##..",".####."]},{"id":106,"rows":["...##.","......","...##.","...##.","...##.","...##.","##.##.",".###.."]},{"id":107,"rows":["##....","##....","##.##.","#.##..","###...","###...","#.##..","##.##."]},{"id":108,"rows":[".##...","..##..","..##..","..##..","..##..","..##..","..##..",".####."]},{"id":109,"rows":["......","......","##.##.","#.#.##","#.#.##","#.#.##","#.#.##","##..##"]},{"id":110,"rows":["......","......",".####.","##..##","##..##","##..##","##..##","##..##"]},{"id":111,"rows":["......","......",".####.","##..##","##..##","##..##","##..##",".####."]},{"id":112,"rows":["......","......",".####.","##..##","#####.","####..","##....","##...."]},{"id":113,"rows":["......","......",".####.","##..##",".#####","..####","....##","....##"]},{"id":114,"rows":["......","......","#.###.","###.##","##....","##....","##....","##...."]},{"id":115,"rows":["......","......",".#####","##....",".###..","..###.","....##","#####."]},{"id":116,"rows":[".##...",".##...","####..",".##...",".##...",".##...",".##.##","..###."]},{"id":117,"rows":["......","......","##..##","##..##","##..##","##..##","##..##",".####."]},{"id":118,"rows":["......","......","##..##","##..##","##..##","##..##",".#.##.","..##.."]},{"id":119,"rows":["......","......","##..##","#.#.##","#.#.##","#.#.##","#.#.##",".#.##."]},{"id":120,"rows":["......","......","##..##",".#.##.","..##..","..##..",".#.##.","##..##"]},{"id":121,"rows":["......","......","##..##","##..##",".#####","..####","....##",".####."]},{"id":122,"rows":["......","......","######","...##.","..##..","..##..",".##...","######"]},{"id":123,"rows":["...###","..##..","..##..",".##...","..##..","..##..","..##..","...###"]},{"id":124,"rows":["..##..","..##..","..##..","..##..","..##..","..##..","..##..","..##.."]},{"id":125,"rows":["###...","..##..","..##..","...##.","..##..","..##..","..##..","###..."]},{"id":126,"rows":["......","......",".##.##","#.#.##","##.##.","##.##.","......","......"]},{"id":9829,"rows":["......",".#.##.","######","######",".####.","..##..","..##..","......"]},{"id":9733,"rows":["..##..","..##..","######",".####.",".####.",".####.",".#.##.","......"]},{"id":9670,"rows":["..##..","..##..","######","..##..","..##..","..##..","......","......"]},{"id":9679,"rows":["......","..##..","######","######",".####.","..##..","......","......"]},{"id":8593,"rows":["..##..",".####.","######","..##..","..##..","..##..","..##..","..##.."]},{"id":8594,"rows":["......","..##..","...##.","######","...##.","...##.","..##..","......"]},{"id":8224,"rows":["..##..","..##..","######","..##..","..##..","..##..","..##..","..##.."]},{"id":9632,"rows":["......",".####.","######","######","######","######",".####.","......"]}]}];
+
+  function hex(c) {
+    c = String(c || '#000000').trim();
+    if (c[0] === '#') c = c.slice(1);
+    if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+    if (c.length === 8) c = c.slice(0, 6);
+    if (!/^[0-9a-fA-F]{6}$/.test(c)) c = '000000';
+    return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
+  }
+  function toHex(rgb) { return '#' + rgb.map(function (v) { var s = v.toString(16); return s.length < 2 ? '0' + s : s; }).join(''); }
+  function clampInt(v, lo, hi, dflt) { v = Math.round(Number(v)); if (!isFinite(v)) v = dflt; return Math.max(lo, Math.min(hi, v)); }
+  // round-half-up integer division for non-negative values
+  function divr(n, d) { return Math.floor((2 * n + d) / (2 * d)); }
+  function lerp(a, b, k, d) { return divr(a * (d - k) + b * k, d); }
+
+  var DEFAULTS = {
+    format: 'fontloom', version: 1, name: 'KerningLoom Font', family: 'classic', scale: 2,
+    top: '#ffffff', mid: '#ffffff', bottom: '#ffffff',
+    outline: 0, outlineMode: 8, outlineColor: '#000000',
+    shadowX: 0, shadowY: 0, shadowColor: '#000000', shadowAlpha: 0,
+    bevel: false, bevelColor: '#ffffff', bevelStrength: 50,
+    overlay: 'none', overlayStrength: 40,
+    letterSpacing: 0, padding: 1, atlasSize: 0, proportional: true
+  };
+
+  function normalize(p) {
+    p = p || {};
+    var o = {};
+    for (var k in DEFAULTS) o[k] = (p[k] === undefined || p[k] === null) ? DEFAULTS[k] : p[k];
+    o.format = 'fontloom'; o.version = 1;
+    o.name = String(o.name).slice(0, 64);
+    if (!FAMILIES.some(function (f) { return f.id === o.family; })) o.family = 'classic';
+    o.scale = clampInt(o.scale, 1, 4, 2);
+    ['top', 'mid', 'bottom', 'outlineColor', 'shadowColor', 'bevelColor'].forEach(function (c) { o[c] = toHex(hex(o[c])); });
+    o.outline = clampInt(o.outline, 0, 3, 0);
+    o.outlineMode = (Number(o.outlineMode) === 4) ? 4 : 8;
+    o.shadowX = clampInt(o.shadowX, -4, 4, 0);
+    o.shadowY = clampInt(o.shadowY, -4, 4, 0);
+    o.shadowAlpha = clampInt(o.shadowAlpha, 0, 255, 0);
+    o.bevel = !!o.bevel;
+    o.bevelStrength = clampInt(o.bevelStrength, 0, 100, 50);
+    if (['none', 'scanlines', 'dither'].indexOf(o.overlay) < 0) o.overlay = 'none';
+    o.overlayStrength = clampInt(o.overlayStrength, 0, 100, 40);
+    o.letterSpacing = clampInt(o.letterSpacing, -2, 8, 0);
+    o.padding = clampInt(o.padding, 0, 4, 1);
+    o.atlasSize = [0, 128, 256, 512, 1024].indexOf(Number(o.atlasSize)) >= 0 ? Number(o.atlasSize) : 0;
+    o.proportional = o.proportional !== false;
+    return o;
+  }
+
+  function family(id) { for (var i = 0; i < FAMILIES.length; i++) if (FAMILIES[i].id === id) return FAMILIES[i]; return FAMILIES[0]; }
+
+  // ---------- glyph styling ----------
+  function styleGlyph(fam, g, p) {
+    var S = p.scale, rows = g.rows, H = fam.h;
+    var minX = 99, maxX = -1;
+    for (var y = 0; y < rows.length; y++) for (var x = 0; x < fam.w; x++) if (rows[y][x] === '#') { if (x < minX) minX = x; if (x > maxX) maxX = x; }
+    var isSpace = maxX < 0;
+    var gw = isSpace ? Math.max(1, Math.floor(fam.w / 2)) : (p.proportional ? maxX - minX + 1 : fam.w);
+    var shift = (!isSpace && p.proportional) ? minX : 0;
+    var sw = gw * S, sh = H * S;
+    var O = p.outline;
+    var shadowOn = p.shadowAlpha > 0 && (p.shadowX !== 0 || p.shadowY !== 0);
+    var sx = shadowOn ? p.shadowX : 0, sy = shadowOn ? p.shadowY : 0;
+    var P = p.padding;
+    var padL = O + P + Math.max(0, -sx), padR = O + P + Math.max(0, sx);
+    var padT = O + P + Math.max(0, -sy), padB = O + P + Math.max(0, sy);
+    var W = sw + padL + padR, Hh = sh + padT + padB;
+    var mask = new Uint8Array(W * Hh);
+    if (!isSpace) {
+      for (y = 0; y < H; y++) for (x = 0; x < fam.w; x++) {
+        if (rows[y][x] !== '#') continue;
+        var gx = x - shift; if (gx < 0 || gx >= gw) continue;
+        for (var dy = 0; dy < S; dy++) for (var dx = 0; dx < S; dx++) mask[(padT + y * S + dy) * W + padL + gx * S + dx] = 1;
+      }
+    }
+    // dilation
+    var dil = mask;
+    var N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], N8 = N4.concat([[1, 1], [1, -1], [-1, 1], [-1, -1]]);
+    var nb = p.outlineMode === 4 ? N4 : N8;
+    for (var it = 0; it < O; it++) {
+      var nd = new Uint8Array(W * Hh);
+      for (y = 0; y < Hh; y++) for (x = 0; x < W; x++) {
+        if (dil[y * W + x]) { nd[y * W + x] = 1; continue; }
+        for (var n = 0; n < nb.length; n++) {
+          var xx = x + nb[n][0], yy = y + nb[n][1];
+          if (xx >= 0 && yy >= 0 && xx < W && yy < Hh && dil[yy * W + xx]) { nd[y * W + x] = 1; break; }
+        }
+      }
+      dil = nd;
+    }
+    var px = new Uint8Array(W * Hh * 4);
+    function set(i, c, a) { px[i * 4] = c[0]; px[i * 4 + 1] = c[1]; px[i * 4 + 2] = c[2]; px[i * 4 + 3] = a; }
+    // shadow
+    if (shadowOn) {
+      var sc = hex(p.shadowColor);
+      for (y = 0; y < Hh; y++) for (x = 0; x < W; x++) {
+        var srcx = x - sx, srcy = y - sy;
+        if (srcx < 0 || srcy < 0 || srcx >= W || srcy >= Hh) continue;
+        if (dil[srcy * W + srcx] && !dil[y * W + x]) set(y * W + x, sc, p.shadowAlpha);
+      }
+    }
+    var oc = hex(p.outlineColor);
+    for (var i = 0; i < W * Hh; i++) if (dil[i] && !mask[i]) set(i, oc, 255);
+    // fill gradient
+    var cT = hex(p.top), cM = hex(p.mid), cB = hex(p.bottom), cV = hex(p.bevelColor);
+    var d = sh - 1;
+    for (y = 0; y < Hh; y++) for (x = 0; x < W; x++) {
+      i = y * W + x;
+      if (!mask[i]) continue;
+      var rel = y - padT, col;
+      if (d <= 0) col = cT;
+      else if (2 * rel <= d) col = [lerp(cT[0], cM[0], 2 * rel, d), lerp(cT[1], cM[1], 2 * rel, d), lerp(cT[2], cM[2], 2 * rel, d)];
+      else col = [lerp(cM[0], cB[0], 2 * rel - d, d), lerp(cM[1], cB[1], 2 * rel - d, d), lerp(cM[2], cB[2], 2 * rel - d, d)];
+      if (p.bevel && (y === 0 || !mask[(y - 1) * W + x])) {
+        col = [lerp(col[0], cV[0], p.bevelStrength, 100), lerp(col[1], cV[1], p.bevelStrength, 100), lerp(col[2], cV[2], p.bevelStrength, 100)];
+      }
+      if (p.overlay !== 'none') {
+        var hit = p.overlay === 'scanlines' ? ((rel % 2) === 1) : (((x - padL + rel) % 2) === 1);
+        if (hit) { var keep = 100 - p.overlayStrength; col = [divr(col[0] * keep, 100), divr(col[1] * keep, 100), divr(col[2] * keep, 100)]; }
+      }
+      set(i, col, 255);
+    }
+    var adv = isSpace ? gw * S : (gw + 1) * S;
+    adv = Math.max(1, adv + 2 * O + p.letterSpacing);
+    return {
+      id: g.id, w: W, h: Hh, px: px, xoff: -padL, yoff: -(padT + fam.lineTop * S), xadv: adv, empty: isSpace
+    };
+  }
+
+  // ---------- atlas packing (shelf, glyph-id order) ----------
+  function pack(glyphs, size, gap) {
+    var x = gap, y = gap, rowH = 0, rects = [];
+    for (var i = 0; i < glyphs.length; i++) {
+      var g = glyphs[i];
+      if (g.w + 2 * gap > size) return null;
+      if (x + g.w + gap > size) { x = gap; y += rowH + gap; rowH = 0; }
+      if (y + g.h + gap > size) return null;
+      rects.push({ x: x, y: y });
+      x += g.w + gap; if (g.h > rowH) rowH = g.h;
+    }
+    return rects;
+  }
+
+  function generate(params) {
+    var p = normalize(params);
+    var fam = family(p.family);
+    var glyphs = fam.glyphs.map(function (g) { return styleGlyph(fam, g, p); });
+    glyphs.sort(function (a, b) { return a.id - b.id; });
+    var gap = Math.max(1, p.padding);
+    var sizes = p.atlasSize ? [p.atlasSize, 128, 256, 512, 1024].filter(function (s, i, a) { return s >= p.atlasSize && a.indexOf(s) === i; }) : [128, 256, 512, 1024];
+    var rects = null, size = 0;
+    for (var i = 0; i < sizes.length; i++) { rects = pack(glyphs, sizes[i], gap); if (rects) { size = sizes[i]; break; } }
+    if (!rects) throw new Error('Atlas overflow: glyphs do not fit in 1024x1024');
+    var atlas = new Uint8Array(size * size * 4);
+    var chars = [];
+    for (i = 0; i < glyphs.length; i++) {
+      var g = glyphs[i], r = rects[i];
+      for (var y = 0; y < g.h; y++) for (var x = 0; x < g.w; x++) {
+        var si = (y * g.w + x) * 4, di = ((r.y + y) * size + r.x + x) * 4;
+        atlas[di] = g.px[si]; atlas[di + 1] = g.px[si + 1]; atlas[di + 2] = g.px[si + 2]; atlas[di + 3] = g.px[si + 3];
+      }
+      chars.push({ id: g.id, x: r.x, y: r.y, width: g.w, height: g.h, xoffset: g.xoff, yoffset: g.yoff, xadvance: g.xadv });
+    }
+    var S = p.scale;
+    var lineHeight = (fam.h - fam.lineTop) * S + p.outline + p.padding + (p.shadowAlpha > 0 ? Math.max(0, p.shadowY) : 0);
+    var base = (fam.baseline + 1 - fam.lineTop) * S;
+    return { params: p, family: fam, size: size, width: size, height: size, atlas: atlas, chars: chars, lineHeight: lineHeight, base: base, gap: gap };
+  }
+
+  // ---------- text layout ----------
+  function charMap(res) { var m = {}; res.chars.forEach(function (c) { m[c.id] = c; }); return m; }
+  function layout(res, text) {
+    var m = charMap(res), lines = String(text).replace(/\r/g, '').split('\n'), out = [], maxW = 0;
+    var fallback = m[63];
+    for (var li = 0; li < lines.length; li++) {
+      var cps = Array.from(lines[li]);
+      var pen = cps.length ? Math.max(0, -(m[cps[0].codePointAt(0)] || fallback).xoffset) : 0;
+      for (var i = 0; i < cps.length; i++) {
+        var cp = cps[i].codePointAt(0);
+        var c = m[cp] || fallback;
+        out.push({ c: c, x: pen, y: li * res.lineHeight });
+        pen += c.xadvance;
+      }
+      if (pen > maxW) maxW = pen;
+    }
+    return { items: out, width: maxW, height: lines.length * res.lineHeight, lines: lines.length };
+  }
+
+  // render text into an RGBA buffer
+  function renderText(res, text, bg) {
+    var L = layout(res, text);
+    var W = Math.max(1, L.width), H = Math.max(1, L.height);
+    var buf = new Uint8Array(W * H * 4);
+    if (bg) for (var i = 0; i < W * H; i++) { buf[i * 4] = bg[0]; buf[i * 4 + 1] = bg[1]; buf[i * 4 + 2] = bg[2]; buf[i * 4 + 3] = 255; }
+    L.items.forEach(function (it) {
+      var c = it.c;
+      for (var y = 0; y < c.height; y++) for (var x = 0; x < c.width; x++) {
+        var dx = it.x + c.xoffset + x, dy = it.y + c.yoffset + y;
+        if (dx < 0 || dy < 0 || dx >= W || dy >= H) continue;
+        var si = ((c.y + y) * res.size + c.x + x) * 4, di = (dy * W + dx) * 4;
+        var a = res.atlas[si + 3]; if (!a) continue;
+        if (a === 255) { buf[di] = res.atlas[si]; buf[di + 1] = res.atlas[si + 1]; buf[di + 2] = res.atlas[si + 2]; buf[di + 3] = 255; }
+        else {
+          var da = buf[di + 3];
+          for (var k = 0; k < 3; k++) buf[di + k] = divr(res.atlas[si + k] * a + buf[di + k] * (255 - a), 255);
+          buf[di + 3] = a + divr(da * (255 - a), 255);
+        }
+      }
+    });
+    return { width: W, height: H, data: buf };
+  }
+
+  // ---------- exports ----------
+  function safeName(s) { return String(s).replace(/[^A-Za-z0-9_\-]+/g, '_').replace(/^_+|_+$/g, '') || 'KerningLoom_Font'; }
+  function atlasFile(res) { return safeName(res.params.name) + '_atlas.png'; }
+
+  function bmfontText(res) {
+    var p = res.params, L = [];
+    L.push('info face="' + p.name.replace(/"/g, '') + '" size=' + res.family.h * p.scale + ' bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=1 padding=' + p.padding + ',' + p.padding + ',' + p.padding + ',' + p.padding + ' spacing=' + res.gap + ',' + res.gap + ' outline=0');
+    L.push('common lineHeight=' + res.lineHeight + ' base=' + res.base + ' scaleW=' + res.width + ' scaleH=' + res.height + ' pages=1 packed=0 alphaChnl=0 redChnl=4 greenChnl=4 blueChnl=4');
+    L.push('page id=0 file="' + atlasFile(res) + '"');
+    L.push('chars count=' + res.chars.length);
+    res.chars.forEach(function (c) {
+      L.push('char id=' + c.id + ' x=' + c.x + ' y=' + c.y + ' width=' + c.width + ' height=' + c.height + ' xoffset=' + c.xoffset + ' yoffset=' + c.yoffset + ' xadvance=' + c.xadvance + ' page=0 chnl=15');
+    });
+    L.push('kernings count=0');
+    return L.join('\n') + '\n';
+  }
+  function xmlEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function bmfontXml(res) {
+    var p = res.params, L = [];
+    L.push('<?xml version="1.0"?>');
+    L.push('<font>');
+    L.push('  <info face="' + xmlEsc(p.name) + '" size="' + res.family.h * p.scale + '" bold="0" italic="0" charset="" unicode="1" stretchH="100" smooth="0" aa="1" padding="' + p.padding + ',' + p.padding + ',' + p.padding + ',' + p.padding + '" spacing="' + res.gap + ',' + res.gap + '" outline="0"/>');
+    L.push('  <common lineHeight="' + res.lineHeight + '" base="' + res.base + '" scaleW="' + res.width + '" scaleH="' + res.height + '" pages="1" packed="0" alphaChnl="0" redChnl="4" greenChnl="4" blueChnl="4"/>');
+    L.push('  <pages>');
+    L.push('    <page id="0" file="' + atlasFile(res) + '"/>');
+    L.push('  </pages>');
+    L.push('  <chars count="' + res.chars.length + '">');
+    res.chars.forEach(function (c) {
+      L.push('    <char id="' + c.id + '" x="' + c.x + '" y="' + c.y + '" width="' + c.width + '" height="' + c.height + '" xoffset="' + c.xoffset + '" yoffset="' + c.yoffset + '" xadvance="' + c.xadvance + '" page="0" chnl="15"/>');
+    });
+    L.push('  </chars>');
+    L.push('  <kernings count="0"/>');
+    L.push('</font>');
+    return L.join('\n') + '\n';
+  }
+  function metricsJson(res) {
+    var o = {
+      generator: 'KerningLoom v1.0.0', name: res.params.name, family: res.family.id, familyName: res.family.name,
+      atlas: { file: atlasFile(res), width: res.width, height: res.height },
+      lineHeight: res.lineHeight, base: res.base, scale: res.params.scale,
+      glyphs: {}
+    };
+    res.chars.forEach(function (c) { o.glyphs[String(c.id)] = { x: c.x, y: c.y, width: c.width, height: c.height, xoffset: c.xoffset, yoffset: c.yoffset, xadvance: c.xadvance }; });
+    return JSON.stringify(o, null, 2) + '\n';
+  }
+  function recipeJson(p) { return JSON.stringify(normalize(p), null, 2) + '\n'; }
+  function parseRecipe(txt) {
+    var o = JSON.parse(txt);
+    if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('Recipe must be a JSON object');
+    if (o.format !== undefined && o.format !== 'fontloom') throw new Error('Not a .fontloom.json recipe');
+    return normalize(o);
+  }
+  function snippet(res) {
+    var n = safeName(res.params.name);
+    return '<!-- KerningLoom HTML5 Canvas snippet. Copyright (c) 2026 Zhang Jun Wen -->\n' +
+      '<canvas id="' + n + '_canvas"></canvas>\n<script>\n' +
+      'const METRICS = ' + metricsJson(res).trim() + ';\n' +
+      'const atlas = new Image();\natlas.src = "' + atlasFile(res) + '";\n' +
+      'atlas.onload = () => {\n  const cv = document.getElementById("' + n + '_canvas");\n  const text = "CRITICAL HIT! 9,999 DMG";\n  const scale = 2;\n' +
+      '  let w = 0; for (const ch of text) w += (METRICS.glyphs[ch.codePointAt(0)] || METRICS.glyphs[63]).xadvance;\n' +
+      '  cv.width = w * scale; cv.height = METRICS.lineHeight * scale;\n  const ctx = cv.getContext("2d");\n  ctx.imageSmoothingEnabled = false;\n' +
+      '  let pen = 0;\n  for (const ch of text) {\n    const g = METRICS.glyphs[ch.codePointAt(0)] || METRICS.glyphs[63];\n' +
+      '    ctx.drawImage(atlas, g.x, g.y, g.width, g.height, (pen + g.xoffset) * scale, g.yoffset * scale, g.width * scale, g.height * scale);\n    pen += g.xadvance;\n  }\n};\n<\/script>\n';
+  }
+
+  // ---------- minimal deterministic ZIP (store + CRC32) ----------
+  var CRC = (function () { var t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(files) {
+    var enc = new TextEncoder(), parts = [], central = [], off = 0;
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(data);
+      var lh = new Uint8Array(30 + name.length), dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true); dv.setUint16(8, 0, true);
+      dv.setUint16(10, 0, true); dv.setUint16(12, 0x0021, true); dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+      dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true); lh.set(name, 30);
+      var ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true); cv.setUint16(14, 0x0021, true); cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true); cv.setUint32(42, off, true); ch.set(name, 46);
+      parts.push(lh, data); central.push(ch); off += lh.length + data.length;
+    });
+    var cdSize = central.reduce(function (a, c) { return a + c.length; }, 0);
+    var end = new Uint8Array(22), ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true); ev.setUint32(12, cdSize, true); ev.setUint32(16, off, true);
+    var total = off + cdSize + 22, out = new Uint8Array(total), pos = 0;
+    parts.concat(central, [end]).forEach(function (p) { out.set(p, pos); pos += p.length; });
+    return out;
+  }
+
+  // ---------- PNG encoder (stored deflate, deterministic) ----------
+  function adler32(u8) { var a = 1, b = 0; for (var i = 0; i < u8.length; i++) { a = (a + u8[i]) % 65521; b = (b + a) % 65521; } return ((b << 16) | a) >>> 0; }
+  function pngEncode(w, h, rgba) {
+    var raw = new Uint8Array(h * (1 + w * 4));
+    for (var y = 0; y < h; y++) { raw[y * (1 + w * 4)] = 0; raw.set(rgba.subarray(y * w * 4, (y + 1) * w * 4), y * (1 + w * 4) + 1); }
+    var blocks = Math.ceil(raw.length / 65535) || 1, z = new Uint8Array(2 + raw.length + blocks * 5 + 4), zp = 0;
+    z[zp++] = 0x78; z[zp++] = 0x01;
+    for (var b = 0; b < blocks; b++) {
+      var st = b * 65535, len = Math.min(65535, raw.length - st), last = b === blocks - 1 ? 1 : 0;
+      z[zp++] = last; z[zp++] = len & 255; z[zp++] = len >> 8; z[zp++] = ~len & 255; z[zp++] = (~len >> 8) & 255;
+      z.set(raw.subarray(st, st + len), zp); zp += len;
+    }
+    var ad = adler32(raw); z[zp++] = ad >>> 24; z[zp++] = (ad >>> 16) & 255; z[zp++] = (ad >>> 8) & 255; z[zp++] = ad & 255;
+    function chunk(type, data) {
+      var out = new Uint8Array(12 + data.length), dv = new DataView(out.buffer);
+      dv.setUint32(0, data.length); for (var i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i); out.set(data, 8);
+      var crcBuf = out.subarray(4, 8 + data.length); dv.setUint32(8 + data.length, crc32(crcBuf)); return out;
+    }
+    var ihdr = new Uint8Array(13), iv = new DataView(ihdr.buffer);
+    iv.setUint32(0, w); iv.setUint32(4, h); ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+    var sig = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+    var cs = [sig, chunk('IHDR', ihdr), chunk('IDAT', z), chunk('IEND', new Uint8Array(0))];
+    var total = cs.reduce(function (a, c) { return a + c.length; }, 0), out = new Uint8Array(total), pos = 0;
+    cs.forEach(function (c) { out.set(c, pos); pos += c.length; });
+    return out;
+  }
+
+
+  // ---------- 24 curated stylized presets ----------
+  function P(name, category, o) { var r = { name: name, category: category }; for (var k in o) r[k] = o[k]; return r; }
+  var PRESETS = [
+    // RPG & Fantasy
+    P('Royal Gold', 'RPG & Fantasy', { family: 'serif', top: '#fff6c8', mid: '#f2c14e', bottom: '#a8641a', outline: 1, outlineMode: 8, outlineColor: '#3a1f06', shadowX: 1, shadowY: 2, shadowColor: '#000000', shadowAlpha: 170, bevel: true, bevelColor: '#fffbe6', bevelStrength: 60 }),
+    P('Dungeon Stone', 'RPG & Fantasy', { family: 'serif', top: '#d9dde3', mid: '#9aa3ad', bottom: '#4d5560', outline: 1, outlineMode: 8, outlineColor: '#1b1e24', shadowX: 1, shadowY: 1, shadowColor: '#000000', shadowAlpha: 150, bevel: true, bevelColor: '#ffffff', bevelStrength: 45, overlay: 'dither', overlayStrength: 18 }),
+    P('Dragon Fire', 'RPG & Fantasy', { family: 'arcade', top: '#fff3a0', mid: '#ff8a1f', bottom: '#c42210', outline: 1, outlineMode: 8, outlineColor: '#3b0700', shadowX: 0, shadowY: 2, shadowColor: '#5a0d00', shadowAlpha: 190, bevel: true, bevelColor: '#fffbd0', bevelStrength: 40 }),
+    P('Frost Rune', 'RPG & Fantasy', { family: 'classic', top: '#ffffff', mid: '#9fe3ff', bottom: '#2f7fd6', outline: 1, outlineMode: 8, outlineColor: '#0b2a55', shadowX: 1, shadowY: 1, shadowColor: '#06203f', shadowAlpha: 170, bevel: true, bevelColor: '#ffffff', bevelStrength: 70 }),
+    P('Enchanted Amethyst', 'RPG & Fantasy', { family: 'serif', top: '#f3d9ff', mid: '#b46cf0', bottom: '#5a2496', outline: 1, outlineMode: 4, outlineColor: '#24093f', shadowX: 1, shadowY: 2, shadowColor: '#120322', shadowAlpha: 180, bevel: true, bevelColor: '#ffffff', bevelStrength: 50 }),
+    P('Ancient Parchment Ink', 'RPG & Fantasy', { family: 'serif', top: '#5a3a1e', mid: '#3e2612', bottom: '#241407', shadowX: 1, shadowY: 1, shadowColor: '#f3e2b8', shadowAlpha: 120 }),
+    // Arcade & Retro
+    P('Arcade Cabinet Red', 'Arcade & Retro', { family: 'arcade', top: '#ff6b6b', mid: '#f2263c', bottom: '#8f0d22', outline: 1, outlineMode: 8, outlineColor: '#ffffff', shadowX: 2, shadowY: 2, shadowColor: '#2a0410', shadowAlpha: 200 }),
+    P('Insert Coin Yellow', 'Arcade & Retro', { family: 'arcade', top: '#fff36b', mid: '#ffd21f', bottom: '#f08a00', outline: 1, outlineMode: 8, outlineColor: '#1a1200', shadowX: 2, shadowY: 2, shadowColor: '#c43000', shadowAlpha: 255 }),
+    P('CRT Phosphor Green', 'Arcade & Retro', { family: 'classic', top: '#b9ffb0', mid: '#4dff5a', bottom: '#14a832', outline: 0, shadowX: 0, shadowY: 0, shadowAlpha: 0, overlay: 'scanlines', overlayStrength: 45 }),
+    P('Neon Sunset Chrome', 'Arcade & Retro', { family: 'tall', top: '#7df9ff', mid: '#ff5fd2', bottom: '#ff9a3c', outline: 1, outlineMode: 8, outlineColor: '#1b0733', shadowX: 1, shadowY: 2, shadowColor: '#ff2fb3', shadowAlpha: 150, bevel: true, bevelColor: '#ffffff', bevelStrength: 55 }),
+    P('Game Boy Olive', 'Arcade & Retro', { family: 'classic', top: '#9bbc0f', mid: '#8bac0f', bottom: '#306230', outline: 1, outlineMode: 4, outlineColor: '#0f380f' }),
+    P('Pixel Power Blue', 'Arcade & Retro', { family: 'arcade', top: '#ffffff', mid: '#6cc4ff', bottom: '#1d4ed8', outline: 2, outlineMode: 8, outlineColor: '#0a1440', shadowX: 2, shadowY: 3, shadowColor: '#000000', shadowAlpha: 160, bevel: true, bevelColor: '#ffffff', bevelStrength: 50 }),
+    // Sci-Fi & Cyber
+    P('Cyber Neon Cyan', 'Sci-Fi & Cyber', { family: 'scifi', top: '#d6ffff', mid: '#22e6ff', bottom: '#0077b6', outline: 1, outlineMode: 8, outlineColor: '#021a2b', shadowX: 0, shadowY: 0, shadowAlpha: 0, bevel: true, bevelColor: '#ffffff', bevelStrength: 40, overlay: 'scanlines', overlayStrength: 25 }),
+    P('Mecha Steel', 'Sci-Fi & Cyber', { family: 'scifi', top: '#f4f7fa', mid: '#aab4bf', bottom: '#5b6672', outline: 1, outlineMode: 4, outlineColor: '#1c2229', shadowX: 1, shadowY: 1, shadowColor: '#000000', shadowAlpha: 160, bevel: true, bevelColor: '#ffffff', bevelStrength: 65 }),
+    P('Terminal Amber', 'Sci-Fi & Cyber', { family: 'tall', top: '#ffe2a1', mid: '#ffb000', bottom: '#b36b00', overlay: 'scanlines', overlayStrength: 35 }),
+    P('Plasma Magenta', 'Sci-Fi & Cyber', { family: 'scifi', top: '#ffd6fb', mid: '#ff3fd1', bottom: '#8a1bb0', outline: 1, outlineMode: 8, outlineColor: '#2a0533', shadowX: 1, shadowY: 1, shadowColor: '#ff3fd1', shadowAlpha: 110, bevel: true, bevelColor: '#ffffff', bevelStrength: 45 }),
+    P('Hologram Teal', 'Sci-Fi & Cyber', { family: 'tall', top: '#c8fff4', mid: '#3fe0c5', bottom: '#0f7f8a', outline: 1, outlineMode: 4, outlineColor: '#04262b', overlay: 'scanlines', overlayStrength: 30 }),
+    P('Starship HUD Orange', 'Sci-Fi & Cyber', { family: 'scifi', top: '#fff0c2', mid: '#ffab2e', bottom: '#d9531e', outline: 1, outlineMode: 8, outlineColor: '#2b1004', shadowX: 1, shadowY: 1, shadowColor: '#000000', shadowAlpha: 140 }),
+    // Cozy & Modern
+    P('Cozy Cocoa', 'Cozy & Modern', { family: 'cozy', top: '#fff1dc', mid: '#e2b98a', bottom: '#9c6644', outline: 1, outlineMode: 8, outlineColor: '#4a2c1a', shadowX: 1, shadowY: 2, shadowColor: '#3b2214', shadowAlpha: 140 }),
+    P('Strawberry Milk', 'Cozy & Modern', { family: 'cozy', top: '#ffffff', mid: '#ffb3c6', bottom: '#f06292', outline: 1, outlineMode: 8, outlineColor: '#7a2e4a', shadowX: 1, shadowY: 2, shadowColor: '#7a2e4a', shadowAlpha: 120, bevel: true, bevelColor: '#ffffff', bevelStrength: 50 }),
+    P('Mint Leaf', 'Cozy & Modern', { family: 'cozy', top: '#f1ffe7', mid: '#a8e6a1', bottom: '#4caf70', outline: 1, outlineMode: 8, outlineColor: '#1f4d33', shadowX: 1, shadowY: 1, shadowColor: '#1f4d33', shadowAlpha: 130 }),
+    P('Honey Bee', 'Cozy & Modern', { family: 'cozy', top: '#fff7b0', mid: '#ffd23f', bottom: '#f29e1f', outline: 2, outlineMode: 8, outlineColor: '#3b2a12', bevel: true, bevelColor: '#ffffff', bevelStrength: 35 }),
+    P('Clean Modern White', 'Cozy & Modern', { family: 'tall', top: '#ffffff', mid: '#f1f3f5', bottom: '#cfd6dd', shadowX: 0, shadowY: 1, shadowColor: '#000000', shadowAlpha: 90 }),
+    P('Lavender Dream', 'Cozy & Modern', { family: 'cozy', top: '#f6efff', mid: '#cdb4f6', bottom: '#8d6bd1', outline: 1, outlineMode: 8, outlineColor: '#3d2a66', shadowX: 1, shadowY: 2, shadowColor: '#3d2a66', shadowAlpha: 130, bevel: true, bevelColor: '#ffffff', bevelStrength: 45 })
+  ];
+  function presetParams(i) { var p = PRESETS[i], o = {}; for (var k in DEFAULTS) o[k] = DEFAULTS[k]; for (var k2 in p) if (k2 !== 'category') o[k2] = p[k2]; o.scale = 2; return normalize(o); }
+
+  root.KerningLoom = {
+    PRESETS: PRESETS, presetParams: presetParams,
+    VERSION: '1.0.0', FAMILIES: FAMILIES, DEFAULTS: DEFAULTS, normalize: normalize, generate: generate, layout: layout, renderText: renderText,
+    bmfontText: bmfontText, bmfontXml: bmfontXml, metricsJson: metricsJson, recipeJson: recipeJson, parseRecipe: parseRecipe, snippet: snippet,
+    zip: zip, pngEncode: pngEncode, safeName: safeName, atlasFile: atlasFile, crc32: crc32
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var K = window.KerningLoom;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = K.presetParams(0);
+  var current = 0;
+  var result = null;
+  var showBoxes = true;
+
+  function setStatus(msg) { $('status').textContent = msg; }
+  function download(name, data, mime) {
+    var blob = data instanceof Blob ? data : new Blob([data], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+  }
+  function pngBytes(w, h, rgba) { return K.pngEncode(w, h, rgba); }
+
+  function putImage(canvas, w, h, rgba, zoom, overlayFn) {
+    var off = document.createElement('canvas'); off.width = w; off.height = h;
+    var octx = off.getContext('2d');
+    var img = octx.createImageData(w, h); img.data.set(rgba); octx.putImageData(img, 0, 0);
+    canvas.width = w * zoom; canvas.height = h * zoom;
+    var ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+    if (overlayFn) overlayFn(ctx, zoom);
+  }
+
+  function readControls() {
+    var p = {};
+    p.name = $('fontName').value || 'KerningLoom Font';
+    p.family = $('familySel').value;
+    p.scale = +$('scaleSel').value;
+    p.top = $('colTop').value; p.mid = $('colMid').value; p.bottom = $('colBottom').value;
+    p.outline = +$('outline').value; p.outlineMode = +$('outlineMode').value; p.outlineColor = $('outlineColor').value;
+    p.shadowX = +$('shadowX').value; p.shadowY = +$('shadowY').value; p.shadowColor = $('shadowColor').value; p.shadowAlpha = +$('shadowAlpha').value;
+    p.bevel = $('bevel').checked; p.bevelColor = $('bevelColor').value; p.bevelStrength = +$('bevelStrength').value;
+    p.overlay = $('overlay').value; p.overlayStrength = +$('overlayStrength').value;
+    p.letterSpacing = +$('letterSpacing').value; p.padding = +$('padding').value;
+    p.atlasSize = +$('atlasSize').value; p.proportional = $('proportional').checked;
+    state = K.normalize(p);
+  }
+  function writeControls() {
+    var p = state;
+    $('fontName').value = p.name; $('familySel').value = p.family; $('scaleSel').value = String(p.scale);
+    $('colTop').value = p.top; $('colMid').value = p.mid; $('colBottom').value = p.bottom;
+    $('outline').value = p.outline; $('outlineMode').value = String(p.outlineMode); $('outlineColor').value = p.outlineColor;
+    $('shadowX').value = p.shadowX; $('shadowY').value = p.shadowY; $('shadowColor').value = p.shadowColor; $('shadowAlpha').value = p.shadowAlpha;
+    $('bevel').checked = p.bevel; $('bevelColor').value = p.bevelColor; $('bevelStrength').value = p.bevelStrength;
+    $('overlay').value = p.overlay; $('overlayStrength').value = p.overlayStrength;
+    $('letterSpacing').value = p.letterSpacing; $('padding').value = p.padding;
+    $('atlasSize').value = String(p.atlasSize); $('proportional').checked = p.proportional;
+    updateOutputs();
+  }
+  function updateOutputs() {
+    ['outline', 'shadowX', 'shadowY', 'shadowAlpha', 'bevelStrength', 'overlayStrength', 'letterSpacing', 'padding'].forEach(function (id) { $(id + 'Out').value = $(id).value; });
+  }
+
+  function renderPreview() {
+    var zoom = +$('zoomSel').value;
+    var wrap = $('previewWrap');
+    wrap.className = 'preview-wrap ' + $('bgSel').value;
+    var bg = $('bgSel').value;
+    var t = K.renderText(result, $('previewText').value, null);
+    var margin = 8;
+    var w = t.width + margin * 2, h = t.height + margin * 2;
+    var buf = new Uint8Array(w * h * 4);
+    for (var y = 0; y < t.height; y++) for (var x = 0; x < t.width; x++) {
+      var si = (y * t.width + x) * 4, di = ((y + margin) * w + x + margin) * 4;
+      buf[di] = t.data[si]; buf[di + 1] = t.data[si + 1]; buf[di + 2] = t.data[si + 2]; buf[di + 3] = t.data[si + 3];
+    }
+    putImage($('preview'), w, h, buf, zoom, function (ctx) {
+      if (bg === 'bg-crt') {
+        ctx.fillStyle = 'rgba(0,0,0,0.28)';
+        for (var yy = 0; yy < h * zoom; yy += Math.max(2, zoom)) ctx.fillRect(0, yy, w * zoom, 1);
+      }
+    });
+  }
+
+  function renderAtlas() {
+    var zoom = +$('atlasZoom').value;
+    putImage($('atlas'), result.width, result.height, result.atlas, zoom, function (ctx) {
+      if (!showBoxes) return;
+      ctx.strokeStyle = 'rgba(54,224,255,0.9)'; ctx.lineWidth = 1;
+      result.chars.forEach(function (c) { ctx.strokeRect(c.x * zoom + 0.5, c.y * zoom + 0.5, c.width * zoom - 1, c.height * zoom - 1); });
+    });
+    var ascii = result.chars.filter(function (c) { return c.id >= 32 && c.id <= 126; }).length;
+    $('stats').textContent = 'Atlas ' + result.width + 'x' + result.height + ' RGBA  |  glyphs ' + result.chars.length + ' (ASCII 32-126: ' + ascii + ' + ' + (result.chars.length - ascii) + ' HUD symbols)\n' +
+      'family ' + result.family.name + '  scale ' + result.params.scale + 'x  lineHeight ' + result.lineHeight + '  base ' + result.base + '  spacing ' + result.gap;
+  }
+
+  function regenerate() {
+    try { result = K.generate(state); }
+    catch (e) { state.atlasSize = 0; result = K.generate(state); setStatus('Atlas size too small, switched to Auto.'); }
+    renderPreview(); renderAtlas();
+    window.KerningLoomApp.result = result;
+  }
+
+  function buildPresets() {
+    var list = $('presetList'), cat = '';
+    K.PRESETS.forEach(function (p, i) {
+      if (p.category !== cat) { cat = p.category; var h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; list.appendChild(h); }
+      var b = document.createElement('button'); b.className = 'preset' + (i === 0 ? ' active' : ''); b.dataset.index = String(i);
+      var cv = document.createElement('canvas'); cv.width = 44; cv.height = 26;
+      var tx = document.createElement('span'); tx.innerHTML = ''; tx.textContent = p.name;
+      var sm = document.createElement('small'); sm.textContent = K.FAMILIES.filter(function (f) { return f.id === p.family; })[0].name; tx.appendChild(sm);
+      b.appendChild(cv); b.appendChild(tx); list.appendChild(b);
+      var r = K.generate(K.presetParams(i));
+      var t = K.renderText(r, 'Ab9!', null);
+      var ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+      var off = document.createElement('canvas'); off.width = t.width; off.height = t.height;
+      var id = off.getContext('2d').createImageData(t.width, t.height); id.data.set(t.data); off.getContext('2d').putImageData(id, 0, 0);
+      var z = Math.min(44 / t.width, 26 / t.height, 2);
+      ctx.drawImage(off, Math.floor((44 - t.width * z) / 2), Math.floor((26 - t.height * z) / 2), Math.floor(t.width * z) || 1, Math.floor(t.height * z) || 1);
+      b.addEventListener('click', function () { selectPreset(i); });
+    });
+  }
+  function selectPreset(i) {
+    current = i;
+    var pp = K.presetParams(i);
+    pp.scale = state.scale; pp.atlasSize = state.atlasSize;
+    state = pp;
+    Array.prototype.forEach.call(document.querySelectorAll('.preset'), function (b) { b.classList.toggle('active', +b.dataset.index === i); });
+    writeControls(); regenerate(); setStatus('Loaded preset: ' + K.PRESETS[i].name);
+  }
+
+  function init() {
+    var fs = $('familySel');
+    K.FAMILIES.forEach(function (f) { var o = document.createElement('option'); o.value = f.id; o.textContent = f.name; fs.appendChild(o); });
+    // logo
+    var lg = K.generate(K.presetParams(0)); var lt = K.renderText(lg, 'K', null);
+    var lc = $('logo'); var lx = lc.getContext('2d'); lx.imageSmoothingEnabled = false;
+    var lo = document.createElement('canvas'); lo.width = lt.width; lo.height = lt.height;
+    var lid = lo.getContext('2d').createImageData(lt.width, lt.height); lid.data.set(lt.data); lo.getContext('2d').putImageData(lid, 0, 0);
+    lx.drawImage(lo, 0, 0, 16, 16);
+    buildPresets();
+    writeControls(); regenerate();
+
+    var controls = ['fontName', 'familySel', 'scaleSel', 'colTop', 'colMid', 'colBottom', 'outline', 'outlineMode', 'outlineColor', 'shadowX', 'shadowY', 'shadowColor', 'shadowAlpha', 'bevel', 'bevelColor', 'bevelStrength', 'overlay', 'overlayStrength', 'letterSpacing', 'padding', 'atlasSize', 'proportional'];
+    controls.forEach(function (id) { $(id).addEventListener('input', function () { readControls(); updateOutputs(); regenerate(); }); });
+    $('previewText').addEventListener('input', renderPreview);
+    $('bgSel').addEventListener('change', renderPreview);
+    $('zoomSel').addEventListener('change', renderPreview);
+    $('atlasZoom').addEventListener('change', renderAtlas);
+    $('btnBoxes').addEventListener('click', function () { showBoxes = !showBoxes; $('btnBoxes').classList.toggle('on', showBoxes); renderAtlas(); });
+    $('btnSample1').addEventListener('click', function () { $('previewText').value = 'CRITICAL HIT! 9,999 DMG\nHP 120/120'; renderPreview(); });
+    $('btnSample2').addEventListener('click', function () { $('previewText').value = 'PRESS START\nCONTINUE  LOAD  OPTIONS'; renderPreview(); });
+    $('btnSample3').addEventListener('click', function () { $('previewText').value = '\u2665\u2665\u2665  \u2605\u2605\u2606  \u25CF 1,250\n\u2191\u2192 \u2020 \u25A0 LEVEL UP!'; renderPreview(); });
+
+    var base = function () { return K.safeName(state.name); };
+    $('btnPng').addEventListener('click', function () { download(K.atlasFile(result), pngBytes(result.width, result.height, result.atlas), 'image/png'); setStatus('Saved ' + K.atlasFile(result)); });
+    $('btnFnt').addEventListener('click', function () { download(base() + '.fnt', K.bmfontText(result), 'text/plain'); setStatus('Saved ' + base() + '.fnt'); });
+    $('btnXml').addEventListener('click', function () { download(base() + '.fnt.xml', K.bmfontXml(result), 'application/xml'); setStatus('Saved ' + base() + '.fnt.xml'); });
+    $('btnJson').addEventListener('click', function () { download(base() + '_metrics.json', K.metricsJson(result), 'application/json'); setStatus('Saved ' + base() + '_metrics.json'); });
+    $('btnRecipe').addEventListener('click', function () { download(base() + '.fontloom.json', K.recipeJson(state), 'application/json'); setStatus('Saved ' + base() + '.fontloom.json'); });
+    $('btnLoad').addEventListener('click', function () { $('fileRecipe').click(); });
+    $('fileRecipe').addEventListener('change', function (ev) {
+      var f = ev.target.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try { state = K.parseRecipe(String(rd.result)); writeControls(); regenerate(); setStatus('Loaded recipe: ' + f.name); }
+        catch (e) { setStatus('Could not load recipe: ' + e.message); }
+        ev.target.value = '';
+      };
+      rd.readAsText(f);
+    });
+    $('btnZip').addEventListener('click', function () {
+      var n = base();
+      var readme = 'KerningLoom Font Pack: ' + state.name + '\nCopyright (c) 2026 Zhang Jun Wen\n\n' +
+        'Files\n  ' + K.atlasFile(result) + '  - RGBA bitmap font atlas (' + result.width + 'x' + result.height + ')\n' +
+        '  ' + n + '.fnt  - AngelCode BMFont text format\n  ' + n + '.fnt.xml  - AngelCode BMFont XML format\n' +
+        '  ' + n + '_metrics.json  - glyph metrics (x, y, width, height, xoffset, yoffset, xadvance)\n' +
+        '  ' + n + '_canvas_snippet.html  - HTML5 Canvas rendering snippet\n' +
+        '  ' + n + '.fontloom.json  - KerningLoom recipe (re-open in the app or the Unity editor tool)\n\n' +
+        'Import the .fnt + atlas into Unity, Godot, Phaser, PixiJS, raylib, LibGDX or Defold bitmap font loaders.\n' +
+        'Use point (nearest-neighbour) filtering and disable mipmaps for crisp pixels.\n\nGenerated fonts may be used in commercial and non-commercial projects.\n';
+      var files = [
+        { name: K.atlasFile(result), data: pngBytes(result.width, result.height, result.atlas) },
+        { name: n + '.fnt', data: K.bmfontText(result) },
+        { name: n + '.fnt.xml', data: K.bmfontXml(result) },
+        { name: n + '_metrics.json', data: K.metricsJson(result) },
+        { name: n + '_canvas_snippet.html', data: K.snippet(result) },
+        { name: n + '.fontloom.json', data: K.recipeJson(state) },
+        { name: 'README.txt', data: readme }
+      ];
+      download(n + '_fontpack.zip', K.zip(files), 'application/zip');
+      setStatus('Saved ' + n + '_fontpack.zip');
+    });
+  }
+
+  window.KerningLoomApp = {
+    get state() { return state; }, result: null,
+    selectPreset: selectPreset,
+    setState: function (p) { state = K.normalize(p); writeControls(); regenerate(); },
+    exportPack: function () { var n = K.safeName(state.name); return K.zip([
+        { name: K.atlasFile(result), data: pngBytes(result.width, result.height, result.atlas) },
+        { name: n + '.fnt', data: K.bmfontText(result) },
+        { name: n + '.fnt.xml', data: K.bmfontXml(result) },
+        { name: n + '_metrics.json', data: K.metricsJson(result) },
+        { name: n + '_canvas_snippet.html', data: K.snippet(result) },
+        { name: n + '.fontloom.json', data: K.recipeJson(state) },
+        { name: 'README.txt', data: 'KerningLoom Font Pack\nCopyright (c) 2026 Zhang Jun Wen\n' }]); }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<div class="modal-backdrop" id="proModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button class="modal-close" id="proModalClose" aria-label="Close">&times;</button>
+    <div class="modal-kicker">KerningLoom Pro</div>
+    <h2 id="proModalTitle">Upgrade to KerningLoom Pro</h2>
+    <p id="proModalReason" class="modal-reason"></p>
+    <img class="modal-demo" src="demo.gif" width="440" height="300" alt="KerningLoom demo: stylized pixel font presets in the live game-text sandbox with their bitmap font atlases" loading="lazy">
+    <div class="compare">
+      <div><h3>Lite (Free)</h3><ul><li>6 free presets (one per original family, all 4 categories)</li><li>1x scale</li><li>Live Game-Text Sandbox (multi-line text, backgrounds, zoom)</li><li>Atlas Inspector with glyph bounding boxes</li><li>Full color, outline, shadow &amp; bevel controls</li><li>Atlas PNG + JSON Metrics export at 1x</li></ul></div>
+      <div class="pro-col"><h3>Pro ($5.99)</h3><ul><li>All 24 presets</li><li>1x, 2x, 3x &amp; 4x scales</li><li>AngelCode BMFont .fnt &amp; .fnt.xml export</li><li>Export Complete Font Pack (.zip)</li><li>.fontloom.json recipe import / export</li><li>Offline HTML5 app + Unity 2022.3 LTS+ CustomFont (.fontsettings) tool</li></ul></div>
+    </div>
+    <a class="modal-cta" id="modalCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get KerningLoom Pro ($5.99) — 24 Presets, 4x Scales, BMFont .fnt/.xml ZIP &amp; Unity CustomFont Tool</a>
+    <div class="modal-fine">One-time purchase &middot; Offline HTML5 app + Unity Editor tool (Unity 2022.3 LTS+)</div>
+  </div>
+</div>
+
+<script src="lite.js"></script>
+</body>
+</html>
